@@ -27,6 +27,10 @@ A repeated build can be compared using recorded inputs and results.
 
 Next, decide what to protect, keep, and retire.
 
+## Complete practice folder
+
+Start with the [standalone setup and inputs](practice/README.md). It keeps the four raw inputs beside the two scripts so the documented relative paths work.
+
 ## Python source files
 
 These copies remove the download wrapper from the supplied Python source. Syntax is checked; dependencies, fixtures and runtime behavior still require the lesson-specific checks. Read the resource instructions before running anything.
