@@ -1,0 +1,25 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 32: Service indicators
+Resource: Service observation record
+Purpose: Preserve the context needed to interpret a service-health observation.
+
+Service artifact or version: __________
+Container name: prediction-observed
+Observation start and end, including time zone: __________
+Workload: accepted request file __________; requests attempted __________; malformed request time and observed HTTP status __________
+Resource limits: one CPU; 512 megabytes of memory
+Prometheus scrape interval: 15 seconds
+Target state during window, including any gaps: __________
+Five-minute total requests: __________
+Five-minute 4xx requests: __________
+Five-minute 5xx requests: __________
+5xx fraction, only if total > 0 and collection was available: __________
+Estimated successful-request p95 duration, seconds: __________
+Timestamped docker stats samples during the same window, including CPU %, memory usage / limit, and memory %:
+1. __________
+2. __________
+3. __________
+Any missing samples, restarts, or changes to workload: __________
+Operational interpretation supported by these observations: __________
+What these observations alone do not establish: __________
+
+Verified course plan date: 2026-11-04

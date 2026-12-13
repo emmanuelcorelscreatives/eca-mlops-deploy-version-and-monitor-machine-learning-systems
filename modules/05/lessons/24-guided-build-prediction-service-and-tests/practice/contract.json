@@ -1,0 +1,15 @@
+{
+  "endpoint": "POST /predict",
+  "request": {
+    "age": "required strict integer, 18 through 100",
+    "monthly_spend": "required strict number, 0 through 10000",
+    "additional_fields": "forbidden"
+  },
+  "response": {
+    "label": "integer class, 0 or 1",
+    "positive_class_probability": "number from 0 through 1, probability for class 1"
+  },
+  "example_request": {"age": 35, "monthly_spend": 80.0},
+  "artifact_in_image": "/srv/artifacts/model.joblib",
+  "artifact_format": "trusted joblib-serialized scikit-learn pipeline"
+}

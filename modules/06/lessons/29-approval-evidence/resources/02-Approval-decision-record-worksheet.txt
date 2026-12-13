@@ -1,0 +1,32 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 29: Approval evidence
+Resource: Approval decision record worksheet
+Purpose: Completed practice record to compare with the demonstration, followed by a reusable blank record.
+
+Save the completed practice record as decision-churn-v12.md beside review-packet.md:
+
+# Practice decision record
+
+- Model version: churn-v12
+- Candidate artifact: candidate/churn-v12
+- Proposed destination: staging
+- Decision-maker: Maya Chen, designated release owner (practice case)
+- Supporting evidence: [Practice review packet](review-packet.md) — compatibility PASS; quality PASS; risk sign-off pending; release-owner decision note.
+- Decision: NOT APPROVED for staging
+- Rationale: Technical gates pass for churn-v12, but the required risk sign-off is pending. Keep this version out of staging. After sign-off, record a new decision.
+
+Reusable record for a real decision; replace every bracketed field with the actual value or reference:
+
+# Release decision record
+
+- Model version: [exact version]
+- Candidate artifact: [exact artifact reference]
+- Proposed destination: [specific environment]
+- Decision-maker: [person who actually decided, and authorized role]
+- Decision event and time: [reference to the actual review or approval event, with recorded time]
+- Supporting evidence: [links or durable references to version-matched checks and required reviews; summarize outcomes and pending items]
+- Decision: [approved, not approved, or pending for the stated destination]
+- Rationale: [why the evidence and release requirements support this decision; name any blocking condition]
+
+Before using a real record, confirm that its version and artifact match the evidence, its links open, and its decision matches what the named decision-maker actually recorded.
+
+Verified course plan date: 2026-11-04

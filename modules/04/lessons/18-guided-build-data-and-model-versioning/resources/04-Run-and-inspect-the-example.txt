@@ -1,0 +1,15 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 18: Guided build: Data and model versioning
+Resource: Run and inspect the example
+Purpose: Follow the demonstration without substituting assumed results for generated evidence.
+
+From versioning-lab, after saving the three example resources:
+1. mkdir -p data artifacts
+2. Confirm data/snapshot.csv, lineage.txt, train.py, and workflow.py contain the provided text.
+3. python3 workflow.py baseline
+4. python3 -m json.tool manifest.json
+5. python3 workflow.py rebuild
+6. python3 -m json.tool verification.json
+
+Keep manifest.json, verification.json, environment.json, artifacts/baseline.json, and the files named in the manifest. Do not rerun baseline mode over an existing manifest. For a supplied model, replace the example paths, training script, and standard-library environment description with its actual stable snapshot, training command, pinned environment record, lineage reference, and artifact.
+
+Verified course plan date: 2026-11-04

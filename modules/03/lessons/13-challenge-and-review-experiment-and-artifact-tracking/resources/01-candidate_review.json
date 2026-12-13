@@ -1,0 +1,43 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 13: Challenge and review: Experiment and artifact tracking
+Resource: candidate_review.json
+Purpose: A deliberately inconsistent, self-contained candidate record for the review demonstration.
+
+{
+  "version": {
+    "name": "risk-demo",
+    "version": "3",
+    "run_id": "run-42",
+    "source": "runs:/run-42/model",
+    "tags": {
+      "training_dataset_digest": "digest-a",
+      "code_commit": "",
+      "validation_f1": "0.82"
+    }
+  },
+  "artifact": {
+    "run_id": "run-42",
+    "source": "runs:/run-42/model"
+  },
+  "run": {
+    "run_id": "run-42",
+    "inputs": {
+      "context": "training",
+      "training_dataset_digest": "digest-b"
+    },
+    "tags": {
+      "code_commit": "a4d8c2f"
+    },
+    "metrics": {
+      "validation_f1": 0.79
+    },
+    "evaluation": {
+      "run_id": "run-42",
+      "split": "validation",
+      "metric": "validation_f1",
+      "value": 0.79
+    }
+  }
+}
+
+
+Verified course plan date: 2026-11-04

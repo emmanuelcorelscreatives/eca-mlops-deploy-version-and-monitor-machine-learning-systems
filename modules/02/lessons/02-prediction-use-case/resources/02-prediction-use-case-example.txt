@@ -1,0 +1,19 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 2: Prediction use case
+Resource: prediction-use-case-example.txt
+Purpose: The complete illustrative document composed in the lesson; its targets are proposed expectations, not measured results.
+
+Consumer: the delivery operations dashboard, used by dispatch coordinators during staffed shifts.
+
+Purpose: help dispatch coordinators choose which in-progress orders to review first for a possible delay.
+
+If a prediction is unavailable, the coordinator continues the usual manual review; the dashboard must not present a made-up prediction.
+
+Operating context: an interactive dashboard during staffed shifts; planning workload up to ten prediction requests per second.
+
+Latency expectation: Over a rolling seven-day window, at least 95 percent of valid prediction requests should receive a successful prediction within 400 milliseconds, at the service boundary, under the stated planning workload.
+
+Service-success expectation: Over the same rolling seven-day window, at least 99.5 percent of valid prediction requests should receive a successful prediction.
+
+Invalid requests receive a clear non-success response and are excluded from the valid-request success measure.
+
+Verified course plan date: 2026-11-04

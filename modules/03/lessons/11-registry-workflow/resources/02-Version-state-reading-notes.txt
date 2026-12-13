@@ -1,0 +1,23 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 11: Registry workflow
+Resource: Version-state reading notes
+Purpose: A compact reference for interpreting the exercise alongside MLflow's version metadata. ([mlflow.org](https://mlflow.org/docs/latest/ml/model-registry?utm_source=openai))
+
+Identify a version by its registered model name and version number. MLflow supports tags on individual model versions, so a team-defined lifecycle_state tag can classify versions independently. ([mlflow.org](https://mlflow.org/docs/latest/ml/model-registry?utm_source=openai))
+
+A model alias is a reassignable reference to a version, not the version's lifecycle-state value. ([mlflow.org](https://mlflow.org/docs/latest/ml/model-registry?utm_source=openai))
+
+MLflow's older built-in model stages are deprecated; version tags and aliases support more flexible workflows. ([mlflow.org](https://mlflow.org/docs/latest/ml/model-registry/workflow/?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai))
+
+Exercise commands, in order:
+python lifecycle.py init
+python lifecycle.py list
+python lifecycle.py set 2 approved
+python lifecycle.py list
+python lifecycle.py set 1 retired
+python lifecycle.py list
+python lifecycle.py set 3 production
+python lifecycle.py list
+python lifecycle.py set 1 approved
+python lifecycle.py list
+
+Verified course plan date: 2026-11-04

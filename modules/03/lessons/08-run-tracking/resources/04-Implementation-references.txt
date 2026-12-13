@@ -1,0 +1,7 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 8: Run tracking
+Resource: Implementation references
+Purpose: Source notes for the accompanying runnable example.
+
+MLflow documents tracking URIs, experiments, runs, parameters, metrics, and tags. ([mlflow.org](https://mlflow.org/docs/latest/ml/tracking/tracking-api?utm_source=openai)) Its tracking-server documentation describes connecting a Python client to a local server, and its backend-store documentation describes explicitly selecting SQLite storage. ([mlflow.org](https://www.mlflow.org/docs/latest/self-hosting/architecture/tracking-server/?utm_source=openai)) scikit-learn documents the iris loader’s data and source filename, the split controls used here, and balanced accuracy’s definition. ([scikit-learn.org](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai)) Python documents SHA-256 digest generation in hashlib. ([docs.python.org](https://docs.python.org/3.11/library/hashlib.html?utm_source=openai))
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,10 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 46: Monitoring review
+Resource: service.csv
+Purpose: Fictional, equal-length before-and-after service observations for the worked review.
+
+window,artifact,requests,server_errors,p95_ms,cpu_peak_pct
+before,model-v1,1000,5,180,61
+after,model-v2,1200,36,260,64
+
+
+Verified course plan date: 2026-11-04

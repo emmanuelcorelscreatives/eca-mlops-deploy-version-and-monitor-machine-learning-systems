@@ -1,0 +1,16 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 12: Guided build: Experiment and artifact tracking
+Resource: training.csv
+Purpose: Small synthetic training input for the self-contained tracking demonstration.
+
+age,usage,label
+21,2,1
+24,3,1
+27,4,1
+30,5,1
+42,12,0
+45,14,0
+49,16,0
+53,18,0
+
+
+Verified course plan date: 2026-11-04

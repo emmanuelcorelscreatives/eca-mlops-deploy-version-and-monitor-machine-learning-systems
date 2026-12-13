@@ -1,0 +1,35 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 37: Challenge and review: Monitoring and drift
+Resource: reviewed report and correction rationale
+Purpose: Provide a completed comparison after the learner has attempted the corrections and a model for retaining the reasoning.
+
+Try revising the draft yourself before comparing it with these two files. Save them beside the practice files.
+
+reviewed_report.txt
+```text
+Practice window: ten logged requests. A usable request has an integer age from 18 through 90 and a prediction of 0 or 1.
+
+Data quality: eight of ten logged requests have usable predictions. Two of ten are invalid: request 109 has no age or prediction; request 110 has age 999 and no prediction. Investigate the malformed inputs. They remain in the logged-request quality count but are excluded from the valid-age comparison.
+
+Input distribution: two of ten valid reference ages are at least 45 (20%). Six of eight ages attached to usable traffic predictions are at least 45 (75%). This sample shows an input-distribution shift under this declared comparison. It does not establish a change in prediction accuracy.
+
+Observed outcomes: three of eight usable predictions have matched outcomes (37.5% coverage). Requests 101 and 103 are correct; request 102 is incorrect. Accuracy among the three matched predictions is two of three (66.7%). The earlier window recorded 80 correct out of 100 labeled cases. The small, partly labeled current set and different comparison windows do not establish confirmed degradation across current traffic. Five usable predictions have no matched outcome here.
+
+Actions: investigate the malformed requests; check whether the changed mix of valid ages reflects traffic or collection; and reassess outcome performance and label coverage when more outcomes arrive. Do not infer a retraining decision from input shift alone.
+```
+
+correction_rationale.txt
+```text
+Draft claim: All ten requests are usable because they appear in the log.
+Evidence: Requests 109 and 110 lack usable predictions. Age is empty for 109 and 999 for 110.
+Correction: Eight of ten logged requests have usable predictions; two of ten are invalid.
+
+Draft claim: The changed age mix proves performance loss.
+Evidence: The valid-age comparison is 2/10 at least 45 in the reference versus 6/8 in usable traffic. It contains no outcomes.
+Correction: Report an input-distribution shift signal, separately from measured prediction quality.
+
+Draft claim: The difference between 2/3 and the earlier 80/100 confirms degradation and requires immediate retraining.
+Evidence: Only requests 101, 102, and 103 have matched outcomes. Five of eight usable predictions remain unlabeled in this sample; the earlier metric comes from a different window.
+Correction: State 2/3 correct among three matched outcomes, state 3/8 coverage, and defer any broader degradation claim pending more outcome evidence.
+```
+
+Verified course plan date: 2026-11-04

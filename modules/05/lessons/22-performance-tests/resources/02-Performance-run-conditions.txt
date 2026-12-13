@@ -1,0 +1,18 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 22: Performance tests
+Resource: Performance run conditions
+Purpose: Keep service configuration and interpretation details that cannot be inferred from the benchmark output.
+
+Report file: __________
+Serving artifact identifier: __________
+Recorded service startup command: __________
+Serving worker and child-process arrangement: __________
+Machine CPU and memory available to service: __________
+Client on same machine as service? __________
+Prediction endpoint and request-fixture location: __________
+Relevant service expectation, including its timing measure and load: __________
+Did every measured request complete successfully? __________
+Does this workload match the expected request mix and arrival pattern? __________
+Comparison with the documented expectation, limited to matching conditions: __________
+
+
+Verified course plan date: 2026-11-04

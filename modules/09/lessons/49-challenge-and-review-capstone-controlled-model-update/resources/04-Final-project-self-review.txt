@@ -1,0 +1,21 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 49: Challenge and review: Capstone controlled model update
+Resource: Final project self-review
+Purpose: Support the independent 65-minute review and document the final submission decision.
+
+Suggested review time: 65 minutes. Work through the release trace, replay recovery in isolation, then record corrections and open conditions.
+
+Core competence: ____ / 25. Evidence and gaps:
+Working integration: ____ / 25. Evidence and gaps:
+Validation and failure handling: ____ / 25. Evidence and gaps:
+Decision quality: ____ / 15. Evidence and gaps:
+Handover and repeatability: ____ / 10. Evidence and gaps:
+Total: ____ / 100.
+
+All course-specific acceptance conditions met? ____
+Material integrity error remaining? ____
+Unsafe access or procedure remaining? ____
+Unsupported release or recovery conclusion remaining? ____
+
+Target: at least 70 / 100 and all acceptance conditions met. Correct any material integrity error, unsafe access, or unsupported conclusion regardless of the total. Record the correction and retain the original discrepancy. Final submission location and reviewed commit: ____. Remaining risks, owners, and next actions: ____.
+
+Verified course plan date: 2026-11-04

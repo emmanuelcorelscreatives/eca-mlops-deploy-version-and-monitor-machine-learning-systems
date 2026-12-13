@@ -1,0 +1,83 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 44: Candidate assessment
+Resource: Candidate assessment worksheet
+Purpose: Create a traceable assessment of the supplied update without recording a release decision.
+
+# Candidate assessment
+
+Replace `unknown` with a finding only when you can name its evidence. Use fixed artifact or version references rather than movable labels alone.
+
+## Identity
+- Assessment date: unknown
+- Intended service and use case, as stated in the service contract: unknown
+- Candidate fixed version or artifact reference: unknown
+- Serving baseline fixed version or artifact reference: unknown
+- Candidate evaluation report reference: unknown
+- Baseline evaluation report reference: unknown
+
+## Provenance
+| Item | Candidate record | Evidence reference or discrepancy |
+| --- | --- | --- |
+| Training run | unknown | unknown |
+| Code identity | unknown | unknown |
+| Training-data snapshot | unknown | unknown |
+| Preprocessing version | unknown | unknown |
+| Parameters | unknown | unknown |
+| Dependencies | unknown | unknown |
+| Packaged artifact | unknown | unknown |
+
+Does the training run connect to both the evaluated and packaged candidate artifact? unknown
+
+## Contract compatibility
+| Question | Finding: supported / unsupported / unknown | Evidence reference and tested artifact |
+| --- | --- | --- |
+| Accepted request fields and missing values match the contract | unknown | unknown |
+| Response fields, types, and meanings match the contract | unknown | unknown |
+| Invalid input receives documented non-success behavior | unknown | unknown |
+| Packaged preprocessing and dependencies work in the service | unknown | unknown |
+
+## Compatibility evidence
+- Valid requests: unknown
+- Missing values: unknown
+- Malformed requests: unknown
+- Output types: unknown
+- Baseline prediction case checked for shape and meaning, not identical candidate score: unknown
+- Packaged artifact and dependencies: unknown
+- Tested artifact version and test-run reference: unknown
+
+## Evaluation comparability
+| Check | Baseline evidence | Candidate evidence | Comparison finding |
+| --- | --- | --- | --- |
+| Labeled evaluation data | unknown | unknown | unknown |
+| Evaluation procedure | unknown | unknown | unknown |
+| Target definition | unknown | unknown | unknown |
+| Prediction threshold, if applicable | unknown | unknown | unknown |
+| Metric definition and value | unknown | unknown | unknown |
+
+State whether the reports are directly comparable. If not, state precisely what differs. Do not calculate a candidate-versus-baseline difference from incompatible reports: unknown
+
+## Decision-relevant results
+| Agreed slice or error type | Baseline result | Candidate result | Labeled sample count | Label coverage | Error trade-off and evidence reference |
+| --- | --- | --- | --- | --- | --- |
+| unknown | unknown | unknown | unknown | unknown | unknown |
+
+## Service evidence
+- Documented latency expectation: unknown
+- Test workload and configuration: unknown
+- Tested artifact version: unknown
+- Latency evidence: unknown
+- Resource or startup evidence, if relevant to identified risks: unknown
+- Failure-behavior evidence, if relevant to identified risks: unknown
+
+## Update-specific risks
+| Change or risk | Possible consequence | Evidence or control | Open question and owner | Evidence reference |
+| --- | --- | --- | --- | --- |
+| unknown | unknown | unknown | unknown | unknown |
+
+## Assessment summary
+Write a short evidence-based account of provenance, compatibility, comparable evaluation findings, and remaining use-case or operating risks. Distinguish supported findings from unknowns. Do not record a promotion or rejection here.
+
+Assessment summary: unknown
+
+Unresolved questions and the evidence needed to answer them: unknown
+
+Verified course plan date: 2026-11-04

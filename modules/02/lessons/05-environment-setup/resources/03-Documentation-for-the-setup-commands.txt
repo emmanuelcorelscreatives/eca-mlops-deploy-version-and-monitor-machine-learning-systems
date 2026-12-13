@@ -1,0 +1,7 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 5: Environment setup
+Resource: Documentation for the setup commands
+Purpose: Reference material for the Python environment, package checks, and selected baseline library.
+
+Python documents virtual-environment creation and the platform-specific interpreter locations. ([docs.python.org](https://docs.python.org/3.11/library/venv.html?utm_source=openai)) The scikit-learn installation documentation lists its required package families and Python compatibility. ([scikit-learn.org](https://scikit-learn.org/1.7/install.html)) PyPI publishes the selected scikit-learn release. ([pypi.org](https://pypi.org/project/scikit-learn/1.6.1/)) pip documents installing from a requirements file and checking installed dependency compatibility. ([pip.pypa.io](https://pip.pypa.io/en/stable/cli/pip_install/?utm_source=openai)) pip documents that freeze reports installed packages rather than computing a lockfile. ([pip.pypa.io](https://pip.pypa.io/en/stable/cli/pip_freeze/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,44 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 14: Data snapshots
+Resource: PowerShell data snapshot practice commands
+Purpose: Create one sample source file, save a content-identified copy, record its integrity values, verify it, and distinguish a later working-file edit.
+
+Run in one Windows PowerShell session, in order. Use a new practice directory if you want to repeat the exercise without encountering an existing snapshot.
+
+$ErrorActionPreference = 'Stop'
+New-Item -ItemType Directory -Path "$HOME\data-snapshot" -Force | Out-Null
+Set-Location "$HOME\data-snapshot"
+Set-Content -LiteralPath .\train.csv -Value 'age,income,label','29,42000,0','51,76000,1' -Encoding utf8
+
+$source = '.\train.csv'
+$hash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+$hash
+
+New-Item -ItemType Directory -Path .\snapshots -Force | Out-Null
+$snapshotDir = Join-Path '.\snapshots' $hash
+if (Test-Path -LiteralPath $snapshotDir) { throw 'Snapshot already exists; do not overwrite it.' }
+New-Item -ItemType Directory -Path $snapshotDir | Out-Null
+$snapshotFile = Join-Path $snapshotDir 'train.csv'
+Copy-Item -LiteralPath $source -Destination $snapshotFile
+$copyHash = (Get-FileHash -LiteralPath $snapshotFile -Algorithm SHA256).Hash
+if ($copyHash -ne $hash) { throw 'Copy differs from source.' }
+
+$record = [ordered]@{ source = 'train.csv'; snapshot = "snapshots/$hash/train.csv"; algorithm = 'SHA256'; sha256 = $hash; bytes = (Get-Item -LiteralPath $snapshotFile).Length }
+$manifestPath = Join-Path $snapshotDir 'manifest.json'
+$record | ConvertTo-Json | Set-Content -LiteralPath $manifestPath -Encoding utf8
+Get-Content -LiteralPath $manifestPath
+
+$manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+$actualHash = (Get-FileHash -LiteralPath $manifest.snapshot -Algorithm SHA256).Hash
+$actualBytes = (Get-Item -LiteralPath $manifest.snapshot).Length
+if ($actualHash -ne $manifest.sha256 -or $actualBytes -ne $manifest.bytes) { throw 'Snapshot verification failed.' }
+'Snapshot verified.'
+
+Add-Content -LiteralPath .\train.csv -Value '34,51000,0' -Encoding utf8
+$workingHash = (Get-FileHash -LiteralPath .\train.csv -Algorithm SHA256).Hash
+$workingHash -eq $manifest.sha256
+$savedHash = (Get-FileHash -LiteralPath $manifest.snapshot -Algorithm SHA256).Hash
+$savedHash -eq $manifest.sha256
+
+For a later check, keep the recorded manifest and preserved file together, reopen the manifest from its saved location, and repeat the hash-and-size comparison against the preserved file. Protect the record and snapshot from untracked replacement in a shared workflow.
+
+Verified course plan date: 2026-11-04

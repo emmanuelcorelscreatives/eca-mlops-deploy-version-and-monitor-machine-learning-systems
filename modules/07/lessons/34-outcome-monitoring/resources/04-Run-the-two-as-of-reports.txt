@@ -1,0 +1,9 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 34: Outcome monitoring
+Resource: Run the two as-of reports
+Purpose: Reproduce the lesson’s two cutoff-specific reports from the folder containing the three files.
+
+python outcome_monitor.py --as-of 2026-10-20
+python outcome_monitor.py --as-of 2026-10-24
+
+
+Verified course plan date: 2026-11-04

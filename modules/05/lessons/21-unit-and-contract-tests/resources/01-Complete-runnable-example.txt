@@ -1,0 +1,115 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 21: Unit and contract tests
+Resource: Complete runnable example
+Purpose: Provides a small reference service and the exact tests demonstrated. Save the two file sections at the indicated paths; use the project’s existing pinned environment.
+
+Save as service.py:
+
+from fastapi import Depends, FastAPI
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+
+app = FastAPI()
+
+
+class PredictRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    age: StrictInt = Field(ge=0, le=120)
+    annual_income: StrictFloat = Field(ge=0)
+
+
+class PredictResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    score: StrictFloat
+    decision: StrictBool
+
+
+def preprocess(request: PredictRequest) -> list[float]:
+    return [request.age / 100.0, request.annual_income / 100000.0]
+
+
+class DemoModel:
+    # Stand-in used only to make this isolated example runnable.
+    def predict(self, features: list[float]) -> tuple[float, bool]:
+        return 0.73, True
+
+
+def get_model() -> DemoModel:
+    return DemoModel()
+
+
+@app.post("/predict", response_model=PredictResponse)
+def predict(request: PredictRequest, model: DemoModel = Depends(get_model)) -> PredictResponse:
+    score, decision = model.predict(preprocess(request))
+    return PredictResponse(score=score, decision=decision)
+
+Save as tests/test_contract.py:
+
+import pytest
+from fastapi.testclient import TestClient
+
+from service import PredictRequest, app, get_model, preprocess
+
+
+class RecordingModel:
+    def __init__(self):
+        self.seen = None
+
+    def predict(self, features):
+        self.seen = features
+        return 0.73, True
+
+
+@pytest.fixture
+def service():
+    model = RecordingModel()
+    app.dependency_overrides[get_model] = lambda: model
+    try:
+        yield TestClient(app), model
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_preprocess_preserves_order_and_scale():
+    request = PredictRequest(age=40, annual_income=50000.0)
+    assert preprocess(request) == pytest.approx([0.4, 0.5])
+
+
+def test_valid_request_reaches_model(service):
+    client, model = service
+    response = client.post("/predict", json={"age": 40, "annual_income": 50000.0})
+    assert response.status_code == 200
+    assert model.seen == pytest.approx([0.4, 0.5])
+
+
+@pytest.mark.parametrize(
+    "bad_payload, field",
+    [
+        ({"age": "40", "annual_income": 50000.0}, "age"),
+        ({"age": 40, "annual_income": "50000"}, "annual_income"),
+        ({"age": 40}, "annual_income"),
+        ({"age": 40, "annual_income": 50000.0, "new_feature": 1}, "new_feature"),
+    ],
+)
+def test_incompatible_input_is_rejected(service, bad_payload, field):
+    client, model = service
+    response = client.post("/predict", json=bad_payload)
+    assert response.status_code == 422
+    assert model.seen is None
+    assert any(field in error["loc"] for error in response.json()["detail"])
+
+
+def test_prediction_output_types(service):
+    client, _model = service
+    response = client.post("/predict", json={"age": 40, "annual_income": 50000.0})
+    assert response.status_code == 200
+    body = response.json()
+    assert set(body) == {"score", "decision"}
+    assert type(body["score"]) is float
+    assert type(body["decision"]) is bool
+
+Run from the project root:
+python -m pytest -q tests/test_contract.py
+
+On Windows with the Python launcher:
+py -m pytest -q tests/test_contract.py
+
+Verified course plan date: 2026-11-04

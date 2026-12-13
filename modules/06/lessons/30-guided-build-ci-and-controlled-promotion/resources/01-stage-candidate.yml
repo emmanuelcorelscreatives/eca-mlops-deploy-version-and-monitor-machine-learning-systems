@@ -1,0 +1,77 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 30: Guided build: CI and controlled promotion
+Resource: stage-candidate.yml
+Purpose: A candidate-to-staging workflow to adapt to the repository’s existing contract, tests, artifacts, and agreed release criteria.
+
+Save as .github/workflows/stage-candidate.yml. This example expects requirements-ci.txt to install the project’s pinned test dependencies, including pytest. It expects the file layout named in the workflow and the JSON fields described in gate.py. Protect main with the repository’s normal review process; configure the staging environment with a required reviewer before running.
+
+name: Stage candidate
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned test dependencies
+        run: python -m pip install -r requirements-ci.txt
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Compare candidate and baseline
+        run: python scripts/gate.py
+      - name: Bundle checked files
+        run: |
+          mkdir bundle
+          cp candidate/model.joblib bundle/model.joblib
+          cp candidate/manifest.json bundle/manifest.json
+          cp candidate/input.json bundle/input.json
+          cp candidate/evaluation.json bundle/evaluation.json
+          cp candidate/requirements.lock bundle/requirements.lock
+          cp baseline/manifest.json bundle/baseline-manifest.json
+          cp baseline/evaluation.json bundle/baseline-evaluation.json
+          cp contracts/input.json bundle/contract.json
+          cp gate.json bundle/gate.json
+      - name: Upload checked candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-checked
+          path: bundle/
+          if-no-files-found: error
+          retention-days: 30
+
+  staging:
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download checked candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: candidate-checked
+          path: staging-package/
+      - name: Read environment review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" > staging-package/reviews.json
+      - name: Verify identity and write decision
+        run: python scripts/promote.py
+      - name: Upload staging package
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-package
+          path: staging-package/
+          if-no-files-found: error
+          retention-days: 30
+
+Verified course plan date: 2026-11-04

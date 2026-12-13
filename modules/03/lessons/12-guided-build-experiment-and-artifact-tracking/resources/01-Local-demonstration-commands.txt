@@ -1,0 +1,23 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 12: Guided build: Experiment and artifact tracking
+Resource: Local demonstration commands
+Purpose: Prepare the pinned example environment, execute the candidate build, and inspect the same MLflow database.
+
+Use Python 3.11 in a working directory containing build_candidate.py, training.csv, and evaluation.csv.
+
+macOS or Linux:
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install "mlflow==3.7.0" "scikit-learn==1.7.2" "pandas==2.3.3"
+python build_candidate.py
+mlflow server --backend-store-uri sqlite:///mlflow.db --port 5000
+
+Windows PowerShell:
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install "mlflow==3.7.0" "scikit-learn==1.7.2" "pandas==2.3.3"
+python build_candidate.py
+mlflow server --backend-store-uri sqlite:///mlflow.db --port 5000
+
+Open http://localhost:5000 while the server command is running. Run both Python and the server from the same working directory. Running the build again creates another run and another registered version.
+
+Verified course plan date: 2026-11-04

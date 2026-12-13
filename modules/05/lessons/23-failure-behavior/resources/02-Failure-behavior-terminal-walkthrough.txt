@@ -1,0 +1,38 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 23: Failure behavior
+Resource: Failure-behavior terminal walkthrough
+Purpose: Exercise a valid request, two invalid requests, unavailable-model readiness and prediction, and restoration.
+
+Use two terminal sessions in the directory containing app.py and model.json. Python 3 with FastAPI, Pydantic, and Uvicorn must be available. If they are not installed in your existing Python environment, install them with:
+python3 -m pip install fastapi uvicorn
+
+Session A — start the service:
+python3 -m uvicorn app:app --port 8000
+
+Session B — check the normal request, then two malformed requests:
+curl -i -H 'Content-Type: application/json' -d '{"amount": 10.0}' http://127.0.0.1:8000/predict
+curl -i -H 'Content-Type: application/json' -d '{"amount":"oops"}' http://127.0.0.1:8000/predict
+curl -i -H 'Content-Type: application/json' -d '{"amount":10.0,"unexpected":"sample"}' http://127.0.0.1:8000/predict
+
+In session A, stop the server with Ctrl+C. Restart it with a path that does not exist:
+MODEL_PATH=missing-model.json python3 -m uvicorn app:app --port 8000
+
+In session B, inspect readiness and submit a valid request:
+curl -i http://127.0.0.1:8000/ready
+curl -i -H 'Content-Type: application/json' -d '{"amount": 10.0}' http://127.0.0.1:8000/predict
+
+In session A, stop the server with Ctrl+C and restore the default artifact path:
+python3 -m uvicorn app:app --port 8000
+
+In session B, confirm readiness and prediction again:
+curl -i http://127.0.0.1:8000/ready
+curl -i -H 'Content-Type: application/json' -d '{"amount": 10.0}' http://127.0.0.1:8000/predict
+
+For Windows PowerShell, use this command in place of the inline MODEL_PATH assignment before starting the unavailable-model instance:
+$env:MODEL_PATH = 'missing-model.json'
+python -m uvicorn app:app --port 8000
+Before restoring the default path in that PowerShell session, run:
+Remove-Item Env:MODEL_PATH
+python -m uvicorn app:app --port 8000
+Use PowerShell's own HTTP-request syntax or a curl executable for the request examples; the single-quoted curl commands above are written for a Unix-style shell.
+
+Verified course plan date: 2026-11-04

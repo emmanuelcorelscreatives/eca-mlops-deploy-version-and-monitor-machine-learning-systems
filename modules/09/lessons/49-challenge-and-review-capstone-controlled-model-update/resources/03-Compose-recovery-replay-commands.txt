@@ -1,0 +1,22 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 49: Challenge and review: Capstone controlled model update
+Resource: Compose recovery replay commands
+Purpose: Provide a concrete command sequence for a project whose documented isolated review service uses the interface demonstrated in the lesson.
+
+Run from the review project root only after confirming that compose.yaml uses PREDICTOR_IMAGE for the predictor service, evidence/known-good-image.txt contains the authorized immutable image reference, the local routes and port match the contract, and the saved request files contain safe review inputs. Compare each command’s actual result with the recovery record; do not assume success.
+
+git status --short
+git rev-parse HEAD
+PREDICTOR_IMAGE="$(cat evidence/known-good-image.txt)" docker compose config --images
+PREDICTOR_IMAGE="$(cat evidence/known-good-image.txt)" docker compose config
+
+After checking the resolved artifact and configuration in the isolated environment:
+PREDICTOR_IMAGE="$(cat evidence/known-good-image.txt)" docker compose up -d --no-deps predictor
+docker compose ps predictor
+docker compose logs --timestamps --tail=50 predictor
+curl -i http://127.0.0.1:8000/health
+curl -i -H 'Content-Type: application/json' --data-binary @evidence/valid-request.json http://127.0.0.1:8000/predict
+curl -i -H 'Content-Type: application/json' --data-binary @evidence/invalid-request.json http://127.0.0.1:8000/predict
+
+For a different runtime, service name, port, route, or contract, use the commands in that project’s approved recovery procedure instead.
+
+Verified course plan date: 2026-11-04

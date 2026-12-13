@@ -1,0 +1,12 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 12: Guided build: Experiment and artifact tracking
+Resource: evaluation.csv
+Purpose: Separate synthetic rows on which the demonstration records its measured evaluation result.
+
+age,usage,label
+23,3,1
+29,5,1
+44,13,0
+51,17,0
+
+
+Verified course plan date: 2026-11-04

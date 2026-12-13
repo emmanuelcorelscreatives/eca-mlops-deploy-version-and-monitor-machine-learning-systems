@@ -1,0 +1,8 @@
+{
+  "metric": "mae_minutes",
+  "eval_set": "eta-holdout-2026-10",
+  "slices": ["urban", "rural"],
+  "min_rows_per_slice": 20,
+  "max_overall_regression": 0.02,
+  "max_slice_regression": 0.05
+}

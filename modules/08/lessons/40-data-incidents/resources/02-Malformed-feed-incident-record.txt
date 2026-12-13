@@ -1,0 +1,24 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 40: Data incidents
+Resource: Malformed-feed incident record
+Purpose: Record containment, downstream scope, and protected evidence without copying raw requests into a general ticket.
+
+Feed or producer identifier: __________
+Trusted batch or request range: __________
+Contract used for validation: __________
+First bad observation and time zone: __________
+Last bad observation and time zone: __________
+Upstream receipt time, or 'unknown': __________
+Validation observation time: __________
+Failure codes and bounded line or request references: __________
+Containment control applied and time: __________
+Who confirmed the control blocks further delivery: __________
+Were any affected requests processed before containment? Evidence or 'unknown': __________
+Restricted location of original input: __________
+Digest of retained bytes, if recorded: __________
+Who may access the original input: __________
+Retention review under existing policy: __________
+Upstream investigation owner: __________
+Replacement batch identifier and its separate validation result: __________
+Conditions confirmed before normal intake resumes: __________
+
+Verified course plan date: 2026-11-04

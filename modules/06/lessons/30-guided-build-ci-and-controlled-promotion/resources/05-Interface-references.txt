@@ -1,0 +1,7 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 30: Guided build: CI and controlled promotion
+Resource: Interface references
+Purpose: Source grounding for the GitHub controls and artifact behavior used by the example.
+
+GitHub documents environment required reviewers and their plan and repository-visibility limits. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments?utm_source=openai)) Its environment setup includes Prevent self-review and protection-rule controls. ([docs.github.com](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments?utm_cta=website-events-featured-data-cloud-summit&utm_source=openai)) A reviewer uses Review deployments and Approve and deploy to release a waiting job. ([docs.github.com](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments?utm_source=openai)) The workflow-run API exposes review history, including approval state, environment, reviewer, and comment. ([docs.github.com](https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28&utm_source=openai)) GitHub documents artifact transfer between dependent jobs and notes that a download digest mismatch produces a warning; the example therefore also makes its own model-file hash mismatch fatal. ([docs.github.com](https://docs.github.com/en/actions/tutorials/store-and-share-data?utm_source=openai))
+
+Verified course plan date: 2026-11-04

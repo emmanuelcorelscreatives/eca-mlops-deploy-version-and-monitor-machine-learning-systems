@@ -1,0 +1,15 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 37: Challenge and review: Monitoring and drift
+Resource: documentation notes
+Purpose: Record the primary documentation supporting the monitoring distinction and the demonstrated commands.
+
+Feature drift describes a change in an input distribution, rather than an observed prediction-outcome comparison. ([docs.cloud.google.com](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview?utm_source=openai))
+
+Model-quality monitoring compares predictions with ground-truth outcomes; it requires labels for the predictions being assessed. ([docs.aws.amazon.com](https://docs.aws.amazon.com/sagemaker/latest/dg/model-dashboard.html?utm_source=openai))
+
+Python's csv.DictReader reads rows by column name, and the csv documentation recommends opening CSV files with newline="". ([docs.python.org](https://docs.python.org/3/library/csv.html?highlight=csv&utm_source=openai))
+
+Visual Studio Code supports opening a folder and running a command in its integrated terminal from that workspace. ([code.visualstudio.com](https://code.visualstudio.com/docs/getstarted/overview?utm_source=openai))
+
+Python's Windows documentation describes the py command for launching an installed Python runtime. ([docs.python.org](https://docs.python.org/3/using/windows.html?highlight=launcher%23python-launcher-for-windows&utm_source=openai))
+
+Verified course plan date: 2026-11-04

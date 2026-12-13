@@ -1,0 +1,28 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 24: Guided build: Prediction service and tests
+Resource: build-and-verify-commands
+Purpose: Commands to prepare the demonstration artifact, build the image, and exercise all three verification paths.
+
+Run these commands from service-demo in a macOS or Linux shell, with Docker available. Create app, artifacts, and tests first if they do not exist.
+
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python make_fixture.py
+python -m pip freeze > environment-record.txt
+docker build -t service-demo:0.1 .
+docker image inspect service-demo:0.1 --format '{{.Id}}'
+python -c "import hashlib,pathlib; p=pathlib.Path('artifacts/model.joblib'); print(hashlib.sha256(p.read_bytes()).hexdigest())"
+docker run --rm --entrypoint python service-demo:0.1 -m pytest -q /srv/tests
+docker run --rm -d --name service-demo -p 127.0.0.1:8000:8000 service-demo:0.1
+curl -i -sS -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"age":35,"monthly_spend":80.0}'
+curl -i -sS -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"age":35,"monthly_spend":80.0,"unknown_feature":1}'
+docker run --rm -e MODEL_PATH=/srv/artifacts/missing.joblib service-demo:0.1
+docker stop service-demo
+
+If the valid request cannot connect, inspect the running container with: docker logs service-demo
+
+Record actual outputs, not anticipated values. Acceptance conditions: tests pass; valid request has HTTP 200 and the contracted response types; extra feature has HTTP 422 and no prediction; missing artifact causes startup failure. The last docker run command is intentionally expected to fail.
+
+Windows PowerShell: create the environment with py -3.11 -m venv .venv and activate it with .\.venv\Scripts\Activate.ps1. Docker build and run arguments are the same. For the valid request, a native option is Invoke-WebRequest -Uri http://127.0.0.1:8000/predict -Method POST -ContentType 'application/json' -Body '{"age":35,"monthly_spend":80.0}'; inspect its StatusCode and Content. PowerShell raises an error for a non-success web response, so inspect the error response when checking the extra feature.
+
+Verified course plan date: 2026-11-04

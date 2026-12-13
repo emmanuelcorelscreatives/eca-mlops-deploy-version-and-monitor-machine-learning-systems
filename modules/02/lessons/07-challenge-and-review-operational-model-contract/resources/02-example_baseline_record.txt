@@ -1,0 +1,13 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 7: Challenge and review: Operational model contract
+Resource: example_baseline_record.txt
+Purpose: The practice example’s valid input and reference prediction.
+
+Practice example baseline record
+
+Input: {"temperature_c":18,"rain_mm":2}
+Response: {"estimated_checkouts":50}
+
+Use this unchanged request to compare the practice script’s valid case before reviewing changed requests. For your own model, use the baseline prediction record you produced previously.
+
+
+Verified course plan date: 2026-11-04

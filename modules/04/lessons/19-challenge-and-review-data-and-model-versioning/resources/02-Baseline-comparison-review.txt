@@ -1,0 +1,26 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 19: Challenge and review: Data and model versioning
+Resource: Baseline comparison review
+Purpose: Provides a concise record for applying the same input-change challenge to a previously documented build.
+
+Baseline manifest identifier or location: ____________________
+Recorded data reference and digest: ____________________
+Recorded configuration reference and digest: ____________________
+Recorded code identity: ____________________
+Recorded environment or dependency identity: ____________________
+Recorded baseline artifact reference and digest: ____________________
+
+Controlled change made to a COPY of one referenced input: ____________________
+Location of retained changed input: ____________________
+Documented rebuild command used: ____________________
+Expected versus observed integrity result for the changed input: ____________________
+Other input or build-condition mismatches, if any: ____________________
+Expected versus observed artifact result: ____________________
+Location of retained failed report and rebuilt output: ____________________
+
+Conclusion: Is this a like-for-like rebuild of the baseline? Why? ____________________
+Resolution: Restore the recorded input and rerun the check, OR identify the intentional change in a new training record: ____________________
+Final comparison result and location of evidence: ____________________
+
+Do not change the baseline manifest merely to make an observed mismatch disappear.
+
+Verified course plan date: 2026-11-04

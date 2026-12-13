@@ -1,0 +1,11 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 16: Reproducibility
+Resource: config.json
+Purpose: Recorded model settings and comparison tolerance.
+
+{
+  "trees": 25,
+  "seed": 17,
+  "probability_tolerance": 1e-12
+}
+
+Verified course plan date: 2026-11-04

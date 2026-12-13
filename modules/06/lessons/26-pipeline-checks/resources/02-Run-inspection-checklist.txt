@@ -1,0 +1,13 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 26: Pipeline checks
+Resource: Run inspection checklist
+Purpose: Keep the three check outcomes and their retained evidence distinct when reviewing a candidate run.
+
+□ Confirm the workflow run’s branch and commit correspond to the candidate being reviewed.
+□ Open the checks job and inspect the status of Code checks, Contract checks, and Model-quality check individually.
+□ If a step failed, read its log; start with the earliest informative failure.
+□ Confirm that code-results contains code.xml, contract-results contains contract.xml, and quality-results contains quality.json. Record any missing report as missing evidence, not as a pass.
+□ Read the test cases and failures in the two test reports.
+□ Read the measured metric, artifact identity, evaluation-data identity, and outcome in the quality report.
+□ Record the run and commit with the results; do not infer approval or a candidate-versus-baseline decision from this workflow alone.
+
+Verified course plan date: 2026-11-04

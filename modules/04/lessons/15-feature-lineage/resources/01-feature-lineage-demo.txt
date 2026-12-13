@@ -1,0 +1,82 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 15: Feature lineage
+Resource: feature-lineage-demo
+Purpose: Complete, small source files for tracing training and serving fields through one fitted preprocessing pipeline.
+
+Save the following three files together. Run python lineage_demo.py using the course environment, which includes pandas and scikit-learn.
+
+--- training_rows.csv ---
+applicant_age,monthly_income,employment_type
+34,4200,salaried
+,2800,contract
+50,6200,salaried
+
+--- serving_request.json ---
+{
+  "applicant_age": null,
+  "monthly_income": 5000,
+  "employment_type": "contract"
+}
+
+--- lineage_demo.py ---
+import hashlib
+import json
+from pathlib import Path
+
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+X = pd.read_csv("training_rows.csv")
+
+numeric = Pipeline([
+    ("fill", SimpleImputer(strategy="median")),
+])
+categorical = Pipeline([
+    ("fill", SimpleImputer(strategy="most_frequent")),
+    ("encode", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+])
+preprocessor = ColumnTransformer([
+    ("num", numeric, ["applicant_age", "monthly_income"]),
+    ("cat", categorical, ["employment_type"]),
+])
+pipeline = Pipeline([
+    ("preprocess", preprocessor),
+    ("model", LogisticRegression()),
+])
+pipeline.fit(X, [0, 1, 0])
+
+pre = pipeline.named_steps["preprocess"]
+names = pre.get_feature_names_out()
+medians = pre.named_transformers_["num"].named_steps["fill"].statistics_
+levels = pre.named_transformers_["cat"].named_steps["encode"].categories_[0]
+
+print("numeric median values:", medians.tolist())
+print("employment levels:", levels.tolist())
+print("estimator input columns:", names.tolist())
+
+raw = json.loads(Path("serving_request.json").read_text(encoding="utf-8"))
+print("source request:", raw)
+converted = {
+    **raw,
+    "applicant_age": float("nan") if raw["applicant_age"] is None else raw["applicant_age"],
+}
+serving = pd.DataFrame([converted], columns=X.columns)
+
+def trace(label, frame):
+    print(label + " raw:", frame.to_dict(orient="records")[0])
+    print(
+        label + " features:",
+        dict(zip(names, pre.transform(frame)[0].tolist())),
+    )
+
+trace("training row", X.iloc[[1]])
+trace("serving row", serving)
+code_digest = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+print("transformation code SHA-256:", code_digest)
+
+The code digest depends on the exact bytes saved in lineage_demo.py. Use the value printed by your own run.
+
+Verified course plan date: 2026-11-04

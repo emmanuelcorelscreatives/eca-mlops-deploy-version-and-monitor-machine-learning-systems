@@ -1,0 +1,9 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 33: Input drift
+Resource: run_commands
+Purpose: Commands to reproduce both comparisons from the folder containing the Python file.
+
+python3 input_drift_demo.py normal
+python3 input_drift_demo.py shifted
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,16 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 7: Challenge and review: Operational model contract
+Resource: revised_contract.txt
+Purpose: An explicit intended-use and invalid-input rule for the practice example.
+
+Practice example: bicycle-station checkout estimate
+
+Intended use: A staffing planner uses the estimated number of checkouts for the next hour at one bicycle station as one input to a staffing decision. The estimate is not for deciding an individual rider's eligibility, issuing safety instructions, or automatically dispatching staff.
+
+Inputs: temperature_c and rain_mm are both required. Each value must be a number, not a text value or a boolean. No numeric-text conversion or missing-field default is part of this contract.
+
+Response for a valid request: estimated_checkouts is a nonnegative integer estimate of next-hour checkouts.
+
+Required behavior for an invalid request: Reject the request before prediction. Identify the offending input field and why it is invalid; return no estimated_checkouts value. A missing required field, text where a number is required, and a boolean where a number is required are invalid. This describes the required service behavior, not a claim that the raw practice calculation already performs validation.
+
+
+Verified course plan date: 2026-11-04

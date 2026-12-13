@@ -1,0 +1,6 @@
+{
+  "id": "candidate-31",
+  "accuracy": 0.82,
+  "slice_accuracy": 0.78,
+  "features": ["balance", "age"]
+}

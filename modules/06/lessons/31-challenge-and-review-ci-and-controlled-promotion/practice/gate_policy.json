@@ -1,0 +1,5 @@
+{
+  "min_accuracy": 0.80,
+  "min_slice_accuracy": 0.75,
+  "required_features": ["age", "balance"]
+}

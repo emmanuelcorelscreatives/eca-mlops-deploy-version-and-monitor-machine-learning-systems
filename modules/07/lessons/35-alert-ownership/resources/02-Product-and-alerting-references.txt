@@ -1,0 +1,11 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 35: Alert ownership
+Resource: Product and alerting references
+Purpose: Primary documentation for the editor actions and alert-delivery concepts used in the example.
+
+Visual Studio Code supports editing and previewing saved Markdown files. ([code.visualstudio.com](https://code.visualstudio.com/Docs/languages/markdown?utm_source=openai))
+Google’s monitoring guidance asks whether an alert is urgent and actionable, and distinguishes pages from work that can wait. ([sre.google](https://sre.google/sre-book/monitoring-distributed-systems/?utm_source=openai))
+Grafana alert rules specify queries, conditions, and evaluation timing. ([grafana.com](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rules/?utm_source=openai))
+Grafana contact points specify notification destinations; notification policies can route alerts using labels. ([grafana.com](https://grafana.com/docs/grafana/latest/alerting/fundamentals/notifications/contact-points/?utm_source=openai))
+Grafana distinguishes a query returning no data from a query that cannot evaluate successfully. ([grafana.com](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rule-evaluation/nodata-and-error-states/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

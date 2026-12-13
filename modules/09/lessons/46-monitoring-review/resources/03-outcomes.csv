@@ -1,0 +1,10 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 46: Monitoring review
+Resource: outcomes.csv
+Purpose: Fictional outcome counts that make label coverage visible alongside matched-subset accuracy.
+
+window,eligible,matched_labels,correct
+before,800,720,648
+after,960,96,72
+
+
+Verified course plan date: 2026-11-04

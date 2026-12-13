@@ -1,0 +1,66 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 45: Release exercise
+Resource: Release decision worksheet
+Purpose: Record one candidate’s gate evidence, authorization, and actual staged-release or rejection outcome.
+
+Release decision — one candidate
+
+Candidate model version: [fill]
+Baseline model version: [fill]
+Candidate artifact reference and filename or manifest: [fill]
+Candidate artifact SHA-256 checksum or manifest identity: [fill]
+Assessed code revision: [fill]
+Candidate assessment record location: [fill]
+
+Established gate run
+Repository: [OWNER/REPO]
+Run address and run ID: [fill]
+Attempt: [fill]
+Run code revision: [fill; must match assessed revision]
+Required code checks — result and evidence location: [fill]
+Required input-contract checks — result and evidence location: [fill]
+Required model-quality gates, including agreed slices and baseline — each result and evidence location: [fill]
+Required packaging checks — result and evidence location: [fill]
+Skipped, missing, or mismatched required result: [fill, or none]
+
+Artifact identity
+Artifact downloaded from run and location: [fill]
+Object checked, such as one file, archive, or manifest: [fill]
+Recorded identity: [fill]
+Identity observed for the release object: [fill]
+Match: [yes/no; include evidence location]
+
+Eligibility for approval: [yes/no]
+If no, failed or missing condition: [fill]
+Expected condition: [fill]
+Observed result: [fill]
+Evidence location: [fill]
+
+Authorization, only if eligible
+Approver or controlled approval record: [fill]
+Decision and rationale: [fill]
+Approval record location and time: [fill]
+Approved candidate version and artifact identity: [fill]
+
+Staged release, only if authorized
+Staging job or deployment record location: [fill]
+Job outcome: [fill]
+Artifact identity observed in staging: [fill]
+Matches approved identity: [yes/no]
+If staging failed, failure and recovery-record location: [fill]
+
+Final outcome: [promoted to staging / rejected / open]
+Reason for outcome: [fill]
+Evidence retained at: [fill]
+Decision recorded by and time: [fill]
+
+Terminal inspection templates; replace placeholders with real values before running:
+gh run view RUN_ID --repo OWNER/REPO --json conclusion,headSha,attempt,url,jobs
+gh run view RUN_ID --repo OWNER/REPO --log-failed
+gh run download RUN_ID --repo OWNER/REPO --name ARTIFACT_NAME --dir release-evidence
+sha256sum release-evidence/ARTIFACT_FILE
+
+On macOS, the corresponding single-file checksum command is: shasum -a 256 release-evidence/ARTIFACT_FILE
+In PowerShell, use: Get-FileHash -Algorithm SHA256 -Path release-evidence/ARTIFACT_FILE
+Compare the checksum for the same object named in the packaging record; an extracted file’s checksum is not interchangeable with an archive’s checksum.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,8 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 38: Version routing
+Resource: request.json
+Purpose: The same request body for both local predictions.
+
+{"x":4}
+
+
+Verified course plan date: 2026-11-04

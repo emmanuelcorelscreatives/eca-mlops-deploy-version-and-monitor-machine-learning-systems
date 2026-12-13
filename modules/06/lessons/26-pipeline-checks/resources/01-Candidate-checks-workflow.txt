@@ -1,0 +1,69 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 26: Pipeline checks
+Resource: Candidate checks workflow
+Purpose: A complete GitHub Actions workflow to adapt to the project’s existing check filenames and evaluation command.
+
+Save as .github/workflows/candidate-checks.yml. This example expects requirements.txt, tests/test_code.py, tests/test_contract.py, and scripts/check_model_quality.py in the repository. The evaluator must accept --output, write reports/quality.json with the candidate artifact identity, evaluation-data identity, measured metric, and check outcome, and return a nonzero exit status when its existing quality check fails.
+
+name: Candidate checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out revision
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          mkdir -p reports
+          python -m pip install -r requirements.txt
+
+      - name: Code checks
+        if: ${{ !cancelled() }}
+        run: python -m pytest -q tests/test_code.py --junitxml=reports/code.xml
+
+      - name: Contract checks
+        if: ${{ !cancelled() }}
+        run: python -m pytest -q tests/test_contract.py --junitxml=reports/contract.xml
+
+      - name: Model-quality check
+        if: ${{ !cancelled() }}
+        run: python scripts/check_model_quality.py --output reports/quality.json
+
+      - name: Upload code result
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-results
+          path: reports/code.xml
+          if-no-files-found: error
+
+      - name: Upload contract result
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: contract-results
+          path: reports/contract.xml
+          if-no-files-found: error
+
+      - name: Upload quality result
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-results
+          path: reports/quality.json
+          if-no-files-found: error
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,88 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 47: Handover
+Resource: Service handover template
+Purpose: A copy-ready operating guide to complete from the service’s actual records before transferring ownership.
+
+# Service handover
+
+Service: [service name]
+Intended decision: [decision from service contract]
+Environment covered: [environment]
+Approved serving version: [version from release record]
+Version evidence: [release record location and way to inspect serving identity]
+Last reviewed: [date]
+Guide owner: [role and contact route]
+
+## Start and verify
+
+- Project location: [repository or workspace location]
+- Environment record and pinned dependencies: [location]
+- Service contract, including a valid test request: [location]
+- Artifact reference: [documented location]
+- Approved access route: [where an authorized operator obtains access; no credentials here]
+- Start procedure: [location of the service’s actual instructions]
+- Verification: Follow the start procedure. Confirm the approved artifact loads. Send the contract’s valid test request. Confirm the request is accepted, response fields and types match the contract, and serving identity matches the approved record.
+- If identity or contract checks disagree: [operator to contact and evidence location]
+
+## Routine checks
+
+| Check | Signal and agreed threshold or reference | Where to look | Frequency | Response owner |
+| --- | --- | --- | --- | --- |
+| Health and errors | [signal and threshold] | [location] | [frequency] | [role] |
+| Latency and resource saturation | [signals and thresholds] | [location] | [frequency] | [role] |
+| Input validity | [invalid-input or feed-quality signal] | [location] | [frequency] | [role] |
+| Input drift | [reference distribution and comparison] | [report location] | [frequency] | [role] |
+| Label-supported performance | [metric, label window, and coverage] | [report location] | [frequency] | [role] |
+
+Investigate service failure or malformed input before treating distribution change as a model-quality result. State label delay and coverage whenever reporting realized performance.
+
+## Controlled update
+
+1. Identify the candidate artifact and approved baseline in [release record location].
+2. Review contract-compatibility and quality checks for that same candidate in [pipeline location].
+3. Match the candidate’s artifact identity to its approval record. If approval is absent or identities disagree, stop and contact [role].
+4. Follow [approved promotion procedure location]. Record the artifact and configuration now serving in [location].
+5. Review [post-change service and data signal locations] with [responsible role].
+
+Change operator: [role and contact route]
+Release approver: [role and contact route]
+
+## Recovery
+
+Known-good artifact: [approved artifact reference]
+Compatible configuration: [configuration reference]
+Rollback procedure: [location]
+Verification after recovery: Check health; send the contract’s valid test request; confirm serving version and response fields and types; review errors and latency.
+Feed-containment procedure for malformed inputs: [location]
+Incident evidence location: [approved location for timeline, version identifiers, and safe request examples]
+Escalate if verification fails: [role and contact route]
+
+## Ownership and escalation
+
+| Responsibility | Primary contact route | Backup or escalation | Decision owned |
+| --- | --- | --- | --- |
+| Service operation and incidents | [role and route] | [route] | [operational decisions] |
+| Model review | [role and route] | [route] | [model-evidence review] |
+| Data and labels | [role and route] | [route] | [feed and label investigation] |
+| Release approval | [role and route] | [route] | [recorded release decision] |
+
+## Open issues and remaining risks
+
+For each actual issue, record:
+- Issue: [what is unresolved]
+- Impact: [why it matters to service operation or interpretation]
+- Current control: [what limits the risk today]
+- Evidence needed: [what would clarify or resolve it]
+- Owner and review point: [role and date or event]
+
+Example only: If labels arrive late, a recent performance report may cover only older or selected requests. Show its label window and coverage; assign an owner to review missing-label patterns.
+
+## Next reasonable improvement
+
+Problem: [one operating difficulty supported by the handover or incident evidence]
+Proposed change: [one specific, manageable change]
+How to assess it: [observable check showing whether the difficulty was reduced]
+Owner: [role]
+
+Before sharing: Replace every bracketed field or explicitly assign its resolution to an owner. Check that referenced locations work for the intended operator. Remove credentials, customer data, private request bodies, and other confidential values; describe only the approved access route.
+
+Verified course plan date: 2026-11-04

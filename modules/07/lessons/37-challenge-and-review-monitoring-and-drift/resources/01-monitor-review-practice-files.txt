@@ -1,0 +1,54 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 37: Challenge and review: Monitoring and drift
+Resource: monitor-review practice files
+Purpose: Supply the small request, reference, outcome, and flawed-report files used in the review.
+
+Create a folder named monitor-review. Save each block below as the filename immediately above it, without the filename line or block markers.
+
+reference.csv
+```csv
+request_id,age
+R01,20
+R02,25
+R03,28
+R04,30
+R05,33
+R06,34
+R07,36
+R08,39
+R09,50
+R10,55
+```
+
+traffic.csv
+```csv
+request_id,age,prediction
+101,44,1
+102,52,1
+103,28,0
+104,61,1
+105,49,0
+106,35,0
+107,57,1
+108,63,1
+109,,
+110,999,
+```
+
+labels.csv
+```csv
+request_id,actual
+101,1
+102,0
+103,0
+```
+
+draft_report.txt
+```text
+Practice window: ten logged requests. A usable request has an integer age from 18 through 90 and a prediction of 0 or 1.
+Reference: ten valid ages; two are at least 45. Earlier outcome comparison: 80 correct of 100 labeled cases in an earlier window.
+Data quality: all ten requests are usable because all ten appear in the traffic log.
+Input drift: six requests have age at least 45, versus two in the reference. This proves performance loss.
+Outcomes: labels have arrived for requests 101, 102, and 103. Confirmed degradation: 2/3 correct is below the prior 80/100, so retrain immediately.
+```
+
+Verified course plan date: 2026-11-04

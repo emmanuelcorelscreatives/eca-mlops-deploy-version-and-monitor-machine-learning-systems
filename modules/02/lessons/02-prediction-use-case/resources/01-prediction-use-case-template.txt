@@ -1,0 +1,23 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 2: Prediction use case
+Resource: prediction-use-case-template.txt
+Purpose: A fill-in document for recording a prediction service's consumer, decision, and proposed operating expectations.
+
+Prediction use case
+
+Consumer: [Name the system that requests predictions and the person or process that uses them.]
+
+Purpose: [State the decision the prediction helps someone make. Say whether it informs a review or directly triggers an action.]
+
+If a prediction is unavailable: [State what the consumer does instead. Do not substitute a made-up prediction.]
+
+Operating context: [State when the service is used and a proposed workload or deadline relevant to that use.]
+
+Latency expectation: Over [measurement window], at least [percentage] of valid prediction requests should receive a successful prediction within [time limit], measured from the service receiving the request to completion of its response, under [stated workload].
+
+Service-success expectation: Over [measurement window], at least [percentage] of valid prediction requests should receive a successful prediction. A valid request that fails or never completes counts as unsuccessful.
+
+Invalid requests: They should receive a clear non-success response. Keep them separate from the measure of successful valid predictions.
+
+Review before using this document: Can a reader identify the caller, the decision-maker, the intended action, the fallback, and exactly which requests each proposed target covers? Confirm proposed targets with the service consumer and owner.
+
+Verified course plan date: 2026-11-04

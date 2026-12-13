@@ -1,0 +1,64 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 32: Service indicators
+Resource: Service instrumentation
+Purpose: Complete FastAPI instrumentation to add to the existing prediction service.
+
+Add prometheus-client to the project's pinned dependency record and rebuild from that record.
+
+Create service/metrics.py:
+
+import time
+
+from fastapi import Request, Response
+from prometheus_client import (
+    CONTENT_TYPE_LATEST,
+    Counter,
+    Histogram,
+    generate_latest,
+)
+
+REQUESTS = Counter(
+    "prediction_requests_total",
+    "Prediction requests by HTTP response class",
+    ["status_class"],
+)
+LATENCY = Histogram(
+    "prediction_request_duration_seconds",
+    "Time to produce a prediction response in seconds",
+    ["status_class"],
+    buckets=(0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10),
+)
+
+
+def install_metrics(app):
+    for status_class in ("2xx", "4xx", "5xx"):
+        REQUESTS.labels(status_class=status_class)
+
+    @app.middleware("http")
+    async def measure_predict(request: Request, call_next):
+        if request.url.path != "/predict":
+            return await call_next(request)
+
+        start = time.perf_counter()
+        status_class = "5xx"
+        try:
+            response = await call_next(request)
+            status_class = f"{response.status_code // 100}xx"
+            return response
+        finally:
+            REQUESTS.labels(status_class=status_class).inc()
+            LATENCY.labels(status_class=status_class).observe(
+                time.perf_counter() - start
+            )
+
+    @app.get("/metrics", include_in_schema=False)
+    def metrics():
+        return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+In service/main.py, after the existing app and its routes are defined, add:
+
+from service.metrics import install_metrics
+install_metrics(app)
+
+Install once during application setup. Keep the existing /predict implementation and request contract. This example uses one application worker; a multi-worker deployment needs the Prometheus Python client's multiprocess setup. Restrict access to /metrics outside this local exercise.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,15 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 7: Challenge and review: Operational model contract
+Resource: draft_contract.txt
+Purpose: A deliberately ambiguous practice contract to review.
+
+Practice example: bicycle-station checkout estimate
+
+Intended use: Predict station usage for planning.
+
+Inputs: temperature_c and rain_mm.
+Response: estimated_checkouts.
+
+Invalid inputs: Bad inputs should be handled.
+
+
+Verified course plan date: 2026-11-04

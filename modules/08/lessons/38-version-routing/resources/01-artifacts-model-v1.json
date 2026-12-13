@@ -1,0 +1,8 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 38: Version routing
+Resource: artifacts/model-v1.json
+Purpose: First example inference artifact.
+
+{"version":"1","weight":2,"bias":1}
+
+
+Verified course plan date: 2026-11-04

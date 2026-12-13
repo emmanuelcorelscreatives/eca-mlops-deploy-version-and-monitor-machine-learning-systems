@@ -1,0 +1,35 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 32: Service indicators
+Resource: Observation commands and queries
+Purpose: Run a documented local workload and inspect errors, latency, and container resources.
+
+Use the existing Dockerfile and pinned dependencies. The container's existing start command must serve the application on port 8000, listening inside the container.
+
+docker build -t prediction-observed .
+docker run -d --name prediction-observed --memory 512m --cpus 1 -p 127.0.0.1:8000:8000 prediction-observed
+
+Save an already accepted request body from the service contract as valid-request.json. On macOS or Linux, check it and send a malformed document:
+
+curl -i -H 'Content-Type: application/json' --data-binary @valid-request.json http://127.0.0.1:8000/predict
+curl -i -H 'Content-Type: application/json' --data-binary '{' http://127.0.0.1:8000/predict
+
+After Prometheus shows an UP scrape target, run a five-minute example workload in one macOS or Linux terminal:
+
+for i in $(seq 1 300); do curl -sS -o /dev/null -H 'Content-Type: application/json' --data-binary @valid-request.json http://127.0.0.1:8000/predict; sleep 1; done
+
+Sample repeatedly from another terminal during the run:
+
+docker stats --no-stream prediction-observed
+
+On Windows, use curl.exe for the individual requests; run equivalent repeated requests using your shell, and sample with the same docker stats command. The published localhost addresses and Prometheus queries are unchanged.
+
+Enter these expressions individually at http://127.0.0.1:9090/query:
+
+sum(increase(prediction_requests_total{job="prediction"}[5m]))
+sum(increase(prediction_requests_total{job="prediction",status_class="4xx"}[5m]))
+sum(increase(prediction_requests_total{job="prediction",status_class="5xx"}[5m]))
+sum by (status_class) (increase(prediction_requests_total{job="prediction"}[5m]))
+histogram_quantile(0.95, sum by (le) (rate(prediction_request_duration_seconds_bucket{job="prediction",status_class="2xx"}[5m])))
+
+Only calculate a 5xx fraction when the total five-minute request count is above zero and the scrape target was available: five-minute 5xx increase / five-minute total increase. The histogram estimate is in seconds. If the service stops, use docker logs prediction-observed to inspect its actual failure.
+
+Verified course plan date: 2026-11-04

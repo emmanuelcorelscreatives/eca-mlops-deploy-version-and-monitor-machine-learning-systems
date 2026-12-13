@@ -1,0 +1,52 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 6: Guided build: Operational model contract
+Resource: Operational contract and baseline record worksheet
+Purpose: A fill-in structure for the contract and its associated, observed baseline run.
+
+Save the following sections in operational-contract/contract.md, replacing bracketed instructions with facts from the stage brief and the earlier schemas. Remove a bracketed instruction when the real value is entered.
+
+# Service contract
+Service name: [name from brief]
+Intended use: [specific supported use]
+Consumer: [calling application or person]
+Decision supported: [decision and who makes it]
+Out-of-scope use: [limits stated in brief]
+
+## Consumer expectations
+Latency expectation: [value, units, and scope from earlier specification]
+Error expectation: [recognizable failure behavior expected by consumer]
+Successful result: [what the consumer receives for valid completed inference]
+Stage acceptance condition: [condition from brief, without inventing a target]
+
+## Request
+Shape: [one record or documented batch form]
+| Field | Type | Required? | Missing, null, and empty behavior | Meaning and unit |
+| --- | --- | --- | --- | --- |
+| [actual field] | [actual type] | [yes/no] | [documented behavior] | [documented meaning] |
+Unexpected fields: [documented rule or named open decision]
+
+## Response
+Shape: [documented shape]
+| Field | Type | Meaning | May be absent? |
+| --- | --- | --- | --- |
+| [actual field] | [actual type] | [documented interpretation, labels, and units where applicable] | [yes/no] |
+
+## Invalid input
+Missing required field: [non-success rule]
+Wrong field type: [non-success rule]
+Value outside a documented rule: [non-success rule]
+Error format: [brief-defined format or open decision and owner]
+
+## Responsibility
+Approval decision owner: [role or person from brief]
+Approval state: [actual recorded state; if none, not recorded]
+Open decisions and owners: [items genuinely unresolved]
+
+Create operational-contract/baseline_input.json by copying the exact permitted request used in the successful baseline invocation. Do not fill it with a hypothetical example.
+
+In operational-contract/baseline_run.txt, retain the exact safe invocation, actual terminal result, and available exit status. Add a short verification entry with the brief's acceptance condition, the check performed, and only the outcome you observed. Keep terminal chatter distinguishable from the prediction.
+
+For operational-contract/baseline_record.json, use this field guide rather than saving placeholders as a finished record: record_id = an identifier for this run; contract = operational-contract/contract.md; input_file = operational-contract/baseline_input.json; environment_record = location of the existing pinned environment record; command = actual successful invocation; recorded_at = actual timestamp with offset; observed_response = actual output with its original types; run_evidence = operational-contract/baseline_run.txt. If the program emitted unstructured text, identify it as raw output instead of inventing response fields.
+
+Final comparison: Confirm that the saved input is the one run; the recorded output matches terminal evidence; references point to existing files; response fields agree with the contract; the approval state reflects a real decision; and the recorded acceptance check says no more than it demonstrates.
+
+Verified course plan date: 2026-11-04

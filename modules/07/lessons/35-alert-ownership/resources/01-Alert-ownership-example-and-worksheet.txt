@@ -1,0 +1,55 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 35: Alert ownership
+Resource: Alert ownership example and worksheet
+Purpose: A complete example to adapt by replacing trial thresholds and role names with the service’s agreed expectations and staffed contacts.
+
+# Prediction service alert plan
+Scope: production prediction traffic.
+Rates: service errors and schema rejections use all prediction requests; latency uses successful predictions.
+Response: a trigger starts investigation, not an automatic model change.
+
+## Service errors
+Trigger: server errors / all prediction requests > 2% for 5 continuous minutes; at least 100 requests.
+Notify: serving on-call; page.
+First check: error breakdown, request volume, service health, recent deployments.
+
+## Latency
+Trigger: p95 successful prediction time > 800 ms for 10 minutes; at least 100 successes.
+Notify: serving on-call; page.
+First check: request volume, latency by instance, recent service or artifact change.
+
+## Resource saturation
+Trigger: worker CPU > 85% for 10 minutes.
+Notify: serving team; review ticket.
+First check: traffic, CPU by instance, queueing, latency.
+
+## Input quality
+Trigger: schema rejections / all prediction requests > 5% over 15 minutes; at least 100 requests.
+Notify: data-integration owner; review ticket. Backup: serving on-call if requests are blocked.
+First check: rejection reasons, affected client or feed, request count, last upstream change.
+
+## Input distribution
+Trigger: > 10% of accepted requests outside one tracked feature's monitoring reference band in 24 hours; at least 1,000 accepted requests.
+Notify: model-review owner; review ticket.
+First check: feature definition, reference version, affected segment, upstream transformations, contract compatibility.
+
+## Labeled outcomes - classifier example
+Trigger: misclassification rate > 20% among at least 200 outcome-joined predictions from the last 7 days.
+Notify: model-review owner; review ticket.
+First check: labeled cohort, join method, label delay and coverage, comparable baseline.
+
+## Missing request measurements
+Trigger: request measurements absent for 10 minutes while an independent signal confirms prediction requests are arriving.
+Notify: serving on-call; page.
+First check: metric collection path, data source, independent service health.
+
+Routing labels: serving, integration, model-review. Map each to a staffed contact; define an unmatched-alert default.
+
+Adaptation check for each entry:
+- Which exact requests, feature, or labeled cohort does the measurement cover?
+- Does the threshold specify a comparison, time window, and any minimum count?
+- Is the recipient a staffed rotation or maintained contact? Who is the backup?
+- Can the recipient find the evidence in the first check without exposing sensitive inputs in a notification?
+- What happens if measurements are absent or the alert query cannot evaluate?
+- Is the response an investigation rather than an automatic model change?
+
+Verified course plan date: 2026-11-04

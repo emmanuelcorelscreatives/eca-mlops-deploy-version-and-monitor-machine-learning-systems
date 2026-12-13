@@ -1,0 +1,180 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 24: Guided build: Prediction service and tests
+Resource: service-demo-files
+Purpose: Complete files for the example service, its demonstration artifact, contract, tests, and container build.
+
+Create the following files beneath service-demo. Create the app, artifacts, and tests directories. Leave app/__init__.py empty.
+
+--- requirements.txt ---
+fastapi==0.128.0
+uvicorn==0.40.0
+pydantic==2.12.5
+scikit-learn==1.7.2
+joblib==1.5.3
+pytest==9.0.2
+httpx==0.28.1
+
+--- contract.json ---
+{
+  "endpoint": "POST /predict",
+  "request": {
+    "age": "required strict integer, 18 through 100",
+    "monthly_spend": "required strict number, 0 through 10000",
+    "additional_fields": "forbidden"
+  },
+  "response": {
+    "label": "integer class, 0 or 1",
+    "positive_class_probability": "number from 0 through 1, probability for class 1"
+  },
+  "example_request": {"age": 35, "monthly_spend": 80.0},
+  "artifact_in_image": "/srv/artifacts/model.joblib",
+  "artifact_format": "trusted joblib-serialized scikit-learn pipeline"
+}
+
+--- app/__init__.py ---
+
+--- app/main.py ---
+from contextlib import asynccontextmanager
+import os
+from pathlib import Path
+
+import joblib
+from fastapi import FastAPI, Request
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+
+
+class PredictionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    age: StrictInt = Field(ge=18, le=100)
+    monthly_spend: StrictFloat = Field(ge=0, le=10000, allow_inf_nan=False)
+
+
+class PredictionResponse(BaseModel):
+    label: StrictInt = Field(ge=0, le=1)
+    positive_class_probability: StrictFloat = Field(ge=0, le=1)
+
+
+def create_app() -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        model_path = Path(os.getenv("MODEL_PATH", "/srv/artifacts/model.joblib"))
+        if not model_path.is_file():
+            raise RuntimeError(f"Model artifact unavailable: {model_path}")
+        # Only load a joblib file from a trusted source.
+        model = joblib.load(model_path)
+        if not hasattr(model, "predict") or not hasattr(model, "predict_proba"):
+            raise RuntimeError("Model artifact lacks prediction methods")
+        if list(model.classes_) != [0, 1]:
+            raise RuntimeError("Model artifact has incompatible classes")
+        app.state.model = model
+        yield
+        app.state.model = None
+
+    app = FastAPI(lifespan=lifespan)
+
+    @app.post("/predict", response_model=PredictionResponse)
+    def predict(payload: PredictionRequest, request: Request) -> PredictionResponse:
+        features = [{"age": payload.age, "monthly_spend": payload.monthly_spend}]
+        model = request.app.state.model
+        return PredictionResponse(
+            label=int(model.predict(features)[0]),
+            positive_class_probability=float(model.predict_proba(features)[0][1]),
+        )
+
+    return app
+
+
+app = create_app()
+
+--- make_fixture.py ---
+from pathlib import Path
+
+import joblib
+from sklearn.feature_extraction import DictVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+
+# Small demonstration fixture. The service never runs this file at startup.
+examples = [
+    {"age": 22, "monthly_spend": 20.0},
+    {"age": 27, "monthly_spend": 30.0},
+    {"age": 35, "monthly_spend": 80.0},
+    {"age": 40, "monthly_spend": 90.0},
+    {"age": 55, "monthly_spend": 150.0},
+    {"age": 65, "monthly_spend": 180.0},
+]
+labels = [1, 1, 1, 0, 0, 0]
+model = Pipeline([
+    ("features", DictVectorizer(sparse=False)),
+    ("classifier", LogisticRegression(max_iter=200)),
+])
+model.fit(examples, labels)
+Path("artifacts").mkdir(exist_ok=True)
+joblib.dump(model, "artifacts/model.joblib")
+print("Wrote artifacts/model.joblib")
+
+--- tests/test_service.py ---
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+
+ARTIFACT = Path("/srv/artifacts/model.joblib")
+
+
+def test_valid_prediction(monkeypatch):
+    monkeypatch.setenv("MODEL_PATH", str(ARTIFACT))
+    with TestClient(create_app()) as client:
+        response = client.post("/predict", json={"age": 35, "monthly_spend": 80.0})
+    assert response.status_code == 200
+    body = response.json()
+    assert type(body["label"]) is int
+    assert body["label"] in (0, 1)
+    assert type(body["positive_class_probability"]) is float
+    assert 0.0 <= body["positive_class_probability"] <= 1.0
+
+
+def test_extra_feature_is_rejected(monkeypatch):
+    monkeypatch.setenv("MODEL_PATH", str(ARTIFACT))
+    with TestClient(create_app()) as client:
+        response = client.post(
+            "/predict",
+            json={"age": 35, "monthly_spend": 80.0, "unknown_feature": 1},
+        )
+    assert response.status_code == 422
+    assert "label" not in response.json()
+
+
+def test_missing_artifact_prevents_startup(monkeypatch):
+    monkeypatch.setenv("MODEL_PATH", "/srv/artifacts/missing.joblib")
+    with pytest.raises(RuntimeError, match="Model artifact unavailable"):
+        with TestClient(create_app()):
+            pass
+
+--- Dockerfile ---
+FROM python:3.11-slim
+WORKDIR /srv
+COPY requirements.txt /srv/requirements.txt
+RUN python -m pip install --no-cache-dir -r /srv/requirements.txt
+COPY app /srv/app
+COPY tests /srv/tests
+COPY contract.json /srv/contract.json
+COPY artifacts/model.joblib /srv/artifacts/model.joblib
+ENV MODEL_PATH=/srv/artifacts/model.joblib
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+--- .dockerignore ---
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+environment-record.txt
+release-record.txt
+.git/
+
+Only load joblib artifacts you trust: loading one can execute code. When adapting this example, use the dependency versions recorded for your own artifact and keep its inputs and contract consistent.
+
+Verified course plan date: 2026-11-04

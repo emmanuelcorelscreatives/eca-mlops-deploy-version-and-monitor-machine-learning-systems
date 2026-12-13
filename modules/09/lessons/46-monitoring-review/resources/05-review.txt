@@ -1,0 +1,14 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 46: Monitoring review
+Resource: review.txt
+Purpose: Example of a concise conclusion that distinguishes observed warnings from label-limited performance evidence.
+
+Fictional post-release monitoring review
+
+The after period served model-v2; the equal-length before period served model-v1. Server errors rose from 5/1,000 (0.5%) to 36/1,200 (3.0%). The recorded period-specific p95 latency rose from 180 ms to 260 ms. CPU peak was 61% before and 64% after. These observations show a service warning, not its cause.
+
+Among captured inputs, missing income rose from 10/1,000 (1.0%) to 96/1,200 (8.0%). Partner-channel share rose from 200/1,000 (20.0%) to 480/1,200 (40.0%). Missing income is allowed in this example; its increased frequency merits attention. The channel comparison uses earlier serving traffic as its reference. Neither change establishes that prediction quality changed or identifies a cause.
+
+Matched-label coverage was 720/800 eligible requests (90.0%) before and 96/960 (10.0%) after. Accuracy among matched requests was 648/720 (90.0%) before and 72/96 (75.0%) after. The after period has 864 eligible requests without matched labels. The matched-subset result is lower, but performance across the full after cohort is not established by this snapshot.
+
+
+Verified course plan date: 2026-11-04

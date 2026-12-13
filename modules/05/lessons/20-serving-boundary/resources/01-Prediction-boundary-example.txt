@@ -1,0 +1,71 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 20: Serving boundary
+Resource: Prediction boundary example
+Purpose: Provide a complete endpoint and request bodies to adapt to a previously packaged, trusted binary classifier.
+
+Example contract: POST /predict accepts one JSON object. Required fields: tenure_months is a nonnegative integer; monthly_charge is a nonnegative finite number; contract_type is exactly "monthly" or "annual". Missing, null, and unlisted fields are rejected. A successful response has one field, prediction: 0 means predicted no cancellation; 1 means predicted cancellation. The packaged artifact must be a fitted object whose predict method accepts a pandas DataFrame with columns tenure_months, monthly_charge, contract_type in that order and returns binary integer classes. Use your established contract and artifact names instead if they differ.
+
+Place your trusted packaged artifact at model.joblib beside main.py. Use its recorded, pinned Python environment; add FastAPI and Uvicorn to the recorded service dependencies.
+
+main.py:
+from pathlib import Path
+from typing import Literal
+
+import joblib
+import pandas as pd
+from fastapi import FastAPI
+from pydantic import BaseModel, ConfigDict, Field
+
+MODEL_PATH = Path(__file__).with_name("model.joblib")
+model = joblib.load(MODEL_PATH)
+
+
+class PredictionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    tenure_months: int = Field(ge=0, strict=True)
+    monthly_charge: float = Field(ge=0, allow_inf_nan=False)
+    contract_type: Literal["monthly", "annual"]
+
+
+class PredictionResponse(BaseModel):
+    prediction: Literal[0, 1]
+
+
+app = FastAPI()
+
+
+@app.post("/predict", response_model=PredictionResponse)
+def predict(request: PredictionRequest) -> PredictionResponse:
+    frame = pd.DataFrame(
+        [[request.tenure_months, request.monthly_charge, request.contract_type]],
+        columns=["tenure_months", "monthly_charge", "contract_type"],
+    )
+    predicted_class = int(model.predict(frame)[0])
+    return PredictionResponse(prediction=predicted_class)
+
+Run from the directory containing main.py and model.joblib:
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+
+On Windows, if py selects the pinned environment, the equivalent command is:
+py -m uvicorn main:app --host 127.0.0.1 --port 8000
+
+Open http://127.0.0.1:8000/docs. Expand POST /predict, select Try it out, enter a body, and select Execute.
+
+Compatible body:
+{"tenure_months":12,"monthly_charge":49.5,"contract_type":"monthly"}
+
+Invalid: negative tenure:
+{"tenure_months":-1,"monthly_charge":49.5,"contract_type":"monthly"}
+
+Invalid: missing contract_type:
+{"tenure_months":12,"monthly_charge":49.5}
+
+Invalid: extra field:
+{"tenure_months":12,"monthly_charge":49.5,"contract_type":"monthly","customer_name":"Example"}
+
+Invalid: null charge:
+{"tenure_months":12,"monthly_charge":null,"contract_type":"monthly"}
+
+Use the accepted body only with an artifact that matches the example contract. The actual predicted class must come from that artifact; it is intentionally not specified here.
+
+Verified course plan date: 2026-11-04

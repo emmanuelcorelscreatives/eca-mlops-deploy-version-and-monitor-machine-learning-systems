@@ -1,0 +1,11 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 42: Guided build: Rollback and incident response
+Resource: Docker command references
+Purpose: Primary-source grounding for the Compose actions used in the lab.
+
+Compose substitutes variables from the project environment file when resolving an image selection. ([docs.docker.com](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation?utm_source=openai))
+The config command displays the resolved Compose model before deployment. ([docs.docker.com](https://docs.docker.com/reference/cli/docker/compose/config?utm_source=openai))
+Compose up supports detached operation, forced recreation, dependency exclusion, and an explicit pull policy. ([docs.docker.com](https://docs.docker.com/reference/cli/docker/compose/up/?utm_source=openai))
+Compose ps supports JSON output for container identification. ([docs.docker.com](https://docs.docker.com/reference/cli/docker/compose/ps/?utm_source=openai))
+Docker inspect exposes the running container’s image ID, while timestamped Docker logs help preserve a container’s recorded events. ([docs.docker.com](https://docs.docker.com/reference/cli/docker/inspect/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

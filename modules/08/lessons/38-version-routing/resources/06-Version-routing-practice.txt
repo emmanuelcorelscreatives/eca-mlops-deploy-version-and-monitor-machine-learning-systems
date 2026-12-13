@@ -1,0 +1,16 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 38: Version routing
+Resource: Version routing practice
+Purpose: Reproduce the local request-to-artifact lookup.
+
+1. Put service.py, trace_lookup.py, and request.json in one directory; put model-v1.json and model-v2.json in its artifacts subdirectory.
+2. In one terminal, run: python3 service.py artifacts/model-v1.json
+3. In another terminal, run: curl -sS --json "@request.json" http://127.0.0.1:8000/predict -o response-v1.json
+4. Run: python3 -m json.tool response-v1.json
+5. Run: python3 trace_lookup.py response-v1.json
+6. Stop the service with Control-C. Run: python3 service.py artifacts/model-v2.json
+7. Send the same request with output file response-v2.json; inspect it and run: python3 trace_lookup.py response-v2.json
+8. While version two runs, repeat: python3 trace_lookup.py response-v1.json
+9. For each response, note its request ID, artifact version, and artifact digest. Confirm that the old response still resolves to the version-one record.
+On Windows, use py instead of python3 and curl.exe instead of curl.
+
+Verified course plan date: 2026-11-04

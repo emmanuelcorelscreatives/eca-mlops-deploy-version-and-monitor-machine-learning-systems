@@ -1,0 +1,29 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 16: Reproducibility
+Resource: Run commands
+Purpose: Run the two builds and comparison from the directory containing the supplied files.
+
+macOS or Linux, with Python 3.11 available:
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python --version
+python train.py --out baseline
+python train.py --out rebuild
+python compare.py baseline rebuild
+
+Deliberate configuration-change trial: change seed in config.json from 17 to 18, then run:
+python train.py --out trial
+python compare.py baseline trial
+Restore seed to 17 afterward. Do not overwrite baseline or rebuild.
+
+Windows, with Python 3.11 available:
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe --version
+.venv\Scripts\python.exe train.py --out baseline
+.venv\Scripts\python.exe train.py --out rebuild
+.venv\Scripts\python.exe compare.py baseline rebuild
+
+Each training command refuses to reuse an existing output directory. Inspect the actual record.json files and command results rather than assuming a particular score or digest.
+
+Verified course plan date: 2026-11-04

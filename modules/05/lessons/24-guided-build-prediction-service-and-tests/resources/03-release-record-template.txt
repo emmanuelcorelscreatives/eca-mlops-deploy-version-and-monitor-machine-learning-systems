@@ -1,0 +1,36 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 24: Guided build: Prediction service and tests
+Resource: release-record-template
+Purpose: Keep the build reference, artifact reference, configuration, inputs, and observed verification results together.
+
+Save as service-demo/release-record.txt and fill in values observed from your run.
+
+Image tag: service-demo:0.1
+Image ID from docker image inspect: 
+Artifact in image: /srv/artifacts/model.joblib
+Source artifact: artifacts/model.joblib
+Source artifact SHA-256: 
+Contract: contract.json
+Dependency specification: requirements.txt
+Resolved local environment: environment-record.txt
+Container model configuration: MODEL_PATH=/srv/artifacts/model.joblib
+Container port: 8000
+
+Image test command: docker run --rm --entrypoint python service-demo:0.1 -m pytest -q /srv/tests
+Observed test result: 
+
+Valid request: {"age":35,"monthly_spend":80.0}
+Observed HTTP status: 
+Observed response: 
+Contract check, including response types: 
+
+Incompatible request: {"age":35,"monthly_spend":80.0,"unknown_feature":1}
+Observed HTTP status: 
+Observed response or validation error: 
+
+Missing-artifact configuration: MODEL_PATH=/srv/artifacts/missing.joblib
+Observed startup outcome: 
+Relevant log excerpt or saved log location: 
+
+If you rebuild, enter the newly inspected image ID and rerun the checks before treating this record as evidence for the new build.
+
+Verified course plan date: 2026-11-04

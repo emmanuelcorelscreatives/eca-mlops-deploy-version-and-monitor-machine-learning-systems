@@ -1,0 +1,7 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 21: Unit and contract tests
+Resource: Implementation references
+Purpose: Records the official documentation supporting the testing interfaces used in the example.
+
+FastAPI documents TestClient with pytest and notes its HTTPX dependency. ([fastapi.tiangolo.com](https://fastapi.tiangolo.com/tutorial/testing/)) FastAPI documents dependency_overrides and clearing overrides after a test. ([fastapi.tiangolo.com](https://fastapi.tiangolo.com/advanced/testing-dependencies/)) Pytest documents approximate comparisons for floating-point values. ([docs.pytest.org](https://docs.pytest.org/en/stable/how-to/assert.html?utm_source=openai)) FastAPI documents its request-validation response behavior. ([fastapi.tiangolo.com](https://fastapi.tiangolo.com/tutorial/handling-errors/?h=+exce&utm_source=openai)) Pydantic documents forbidding unexpected model fields with ConfigDict(extra="forbid"). ([docs.pydantic.dev](https://docs.pydantic.dev/latest/api/config/))
+
+Verified course plan date: 2026-11-04

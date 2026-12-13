@@ -1,0 +1,35 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 28: Staged release
+Resource: Staging release handoff
+Purpose: Carry a checked image reference into staging and record what ran.
+
+Run in Bash from the release directory. Paste the complete repository@sha256:… reference used by your successful candidate checks when the first command waits for input. Replace the container-side port 8080 in compose.yaml if your established service uses another port. Do not run the record-writing command unless the image-ID comparison succeeds.
+
+read -r CHECKED_IMAGE
+printf '%s\n' "$CHECKED_IMAGE" > checked-image.txt
+cat checked-image.txt
+docker pull "$CHECKED_IMAGE"
+docker image inspect --format '{{.Id}}' "$CHECKED_IMAGE"
+
+Create compose.yaml with:
+services:
+  predict:
+    image: ${RELEASE_IMAGE:?Set RELEASE_IMAGE in release.env}
+    ports:
+      - "127.0.0.1:${STAGING_PORT}:8080"
+
+Then run:
+printf 'RELEASE_IMAGE=%s\nSTAGING_PORT=8081\n' "$CHECKED_IMAGE" > release.env
+docker compose --env-file release.env -f compose.yaml -p mlops-staging config > resolved-staging.yaml
+sha256sum resolved-staging.yaml > resolved-staging.sha256
+docker compose --env-file release.env -f compose.yaml -p mlops-staging up -d --no-build --pull never
+STAGED_CONTAINER="$(docker compose --env-file release.env -f compose.yaml -p mlops-staging ps -q predict)"
+test -n "$STAGED_CONTAINER" || exit 1
+STAGED_ID="$(docker inspect --format '{{.Image}}' "$STAGED_CONTAINER")"
+CHECKED_ID="$(docker image inspect --format '{{.Id}}' "$CHECKED_IMAGE")"
+test "$STAGED_ID" = "$CHECKED_ID" || exit 1
+printf 'checked_reference=%s\nrunning_image_id=%s\nresolved_config_sha256=%s\n' "$CHECKED_IMAGE" "$STAGED_ID" "$(sha256sum resolved-staging.yaml | cut -d ' ' -f 1)" > staging-record.txt
+cat staging-record.txt
+
+Keep the checked reference, Compose inputs, resolved configuration, configuration hash, staging record, and candidate-gate evidence together. Keep credentials out of these files.
+
+Verified course plan date: 2026-11-04

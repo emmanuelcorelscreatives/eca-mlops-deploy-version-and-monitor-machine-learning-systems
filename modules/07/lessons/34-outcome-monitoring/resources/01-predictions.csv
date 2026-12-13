@@ -1,0 +1,18 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 34: Outcome monitoring
+Resource: predictions.csv
+Purpose: Synthetic served-prediction records for the outcome-monitoring exercise.
+
+request_id,predicted_at,model_version,predicted_label
+P101,2026-10-01,v7,1
+P102,2026-10-02,v7,0
+P103,2026-10-03,v7,1
+P104,2026-10-04,v7,0
+P105,2026-10-05,v7,0
+P106,2026-10-08,v7,1
+P107,2026-10-09,v7,0
+P108,2026-10-10,v7,1
+P109,2026-10-11,v7,0
+P110,2026-10-12,v7,1
+
+
+Verified course plan date: 2026-11-04

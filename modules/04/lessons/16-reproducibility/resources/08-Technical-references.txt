@@ -1,0 +1,7 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 16: Reproducibility
+Resource: Technical references
+Purpose: Documentation supporting the dependency, environment-record, randomness, and artifact-handling choices in this exercise.
+
+Scikit-learn documents recording training data, source code, and dependency versions when reconstructing a saved model; it also warns against loading untrusted joblib artifacts and relying on cross-version model loading. ([scikit-learn.org](https://scikit-learn.org/stable/model_persistence.html?utm_source=openai)) Its random-forest documentation describes the random_state and n_jobs controls. ([scikit-learn.org](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html?utm_source=openai)) pip documents that pip freeze reports installed packages rather than computing a lockfile. ([pip.pypa.io](https://pip.pypa.io/en/stable/cli/pip_freeze/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

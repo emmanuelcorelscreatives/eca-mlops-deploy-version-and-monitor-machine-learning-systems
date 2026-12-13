@@ -1,0 +1,89 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 23: Failure behavior
+Resource: Failure-behavior demonstration files
+Purpose: Provide a runnable, small FastAPI service whose invalid requests and unavailable artifact have distinct non-success responses.
+
+Save the following as app.py:
+
+import json
+import logging
+import math
+import os
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field
+
+logger = logging.getLogger("uvicorn.error")
+
+
+class PredictionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    amount: float = Field(strict=True, ge=0, allow_inf_nan=False)
+
+
+def load_multiplier(path: Path) -> float:
+    document = json.loads(path.read_text(encoding="utf-8"))
+    multiplier = float(document["multiplier"])
+    if not math.isfinite(multiplier):
+        raise ValueError("Invalid model multiplier")
+    return multiplier
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.multiplier = None
+    model_path = Path(os.environ.get("MODEL_PATH", "model.json"))
+    try:
+        app.state.multiplier = load_multiplier(model_path)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        logger.error(
+            "Model load failed artifact_id=demo-model failure_type=%s",
+            type(exc).__name__,
+        )
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError):
+    error_types = ",".join(sorted({str(error["type"]) for error in exc.errors()}))
+    logger.warning(
+        "Invalid request path=%s error_types=%s",
+        request.url.path,
+        error_types,
+    )
+    return JSONResponse(status_code=422, content={"error": "invalid_request"})
+
+
+@app.get("/ready")
+def ready(request: Request):
+    if request.app.state.multiplier is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="model_unavailable",
+        )
+    return {"status": "ready"}
+
+
+@app.post("/predict")
+def predict(payload: PredictionInput, request: Request):
+    multiplier = request.app.state.multiplier
+    if multiplier is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="model_unavailable",
+        )
+    return {"prediction": payload.amount * multiplier}
+
+Save the following as model.json in the same directory:
+
+{"multiplier": 2.0}
+
+This JSON file is a deliberately small stand-in for a model artifact. Run the server from the directory containing app.py and model.json.
+
+Verified course plan date: 2026-11-04

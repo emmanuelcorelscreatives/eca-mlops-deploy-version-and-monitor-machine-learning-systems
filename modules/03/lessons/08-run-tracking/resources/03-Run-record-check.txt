@@ -1,0 +1,7 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 8: Run tracking
+Resource: Run-record check
+Purpose: Check that a completed run connects its result to the execution that produced it.
+
+Find the run by its printed run_id. Check that parameters describe the actual model and test split. Check that each metric names its evaluation split and was calculated from that run’s predictions. Check that code_sha256 identifies the executed script bytes and that the corresponding source remains available. Check that data_sha256 identifies the source data file and that data_source describes it. Check that sklearn_version is recorded. If the baseline uses additional code or data inputs, include their identities in its own run record.
+
+Verified course plan date: 2026-11-04

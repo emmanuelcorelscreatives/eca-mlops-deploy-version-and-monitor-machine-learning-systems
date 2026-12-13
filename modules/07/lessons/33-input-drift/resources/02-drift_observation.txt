@@ -1,0 +1,17 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 33: Input drift
+Resource: drift_observation.txt
+Purpose: Filled example of a repeatable input-drift observation that separates measured changes from performance claims.
+
+Input source: synthetic requests generated in input_drift_demo.py; no deployed service.
+Feature definitions: age_years is a numeric age in years; channel is web or mobile. The same definitions apply in every period.
+Reference: synthetic-reference-v1; earlier serving-style period 2026-10-01 to 2026-10-07; 20 generated records.
+Comparison windows: normal, 2026-10-08 to 2026-10-14; shifted, 2026-10-15 to 2026-10-21; 20 generated records each.
+Coverage: all generated records in each period; no sampling or missing values in this example.
+Method: within-period percentages for fixed age_years groups under 30, 30 to 44, and 45 plus; separate percentages for web and mobile. Differences are percentage points.
+Normal observation: age-group shares equal the reference. Web is 60% in the reference and 55% in normal; mobile is 40% and 45%.
+Shifted observation: under 30 is 40% in the reference and 0% in shifted; 30 to 44 is 60% and 20%; 45 plus is 0% and 80%. Web is 60% and 20%; mobile is 40% and 80%.
+Interpretation: the measured input distributions in shifted differ from synthetic-reference-v1. Investigate the request population, collection path, and continued suitability of the reference.
+Limits: 20 records per period; only two features and their separate distributions; synthetic traffic; no outcomes. These comparisons do not establish prediction accuracy or a change in it.
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,22 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 18: Guided build: Data and model versioning
+Resource: Example snapshot and lineage
+Purpose: Small, inspectable training snapshot and its feature-lineage reference.
+
+Create data/snapshot.csv with exactly:
+amount,target
+1,3
+2,5
+3,7
+4,9
+
+Create lineage.txt with exactly:
+Source snapshot: data/snapshot.csv
+Feature: amount comes from the amount column; parse as a rational number.
+Label: target comes from the target column; parse as a rational number.
+Missing values: none allowed by the training script.
+Feature transformations: no join, scaling, or imputation.
+Training metric: mean absolute error on these training rows only.
+Comparison probe: predict at amount 5; this is not a labeled observation.
+
+
+Verified course plan date: 2026-11-04

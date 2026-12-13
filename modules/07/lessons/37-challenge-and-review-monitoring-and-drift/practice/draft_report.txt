@@ -1,0 +1,5 @@
+Practice window: ten logged requests. A usable request has an integer age from 18 through 90 and a prediction of 0 or 1.
+Reference: ten valid ages; two are at least 45. Earlier outcome comparison: 80 correct of 100 labeled cases in an earlier window.
+Data quality: all ten requests are usable because all ten appear in the traffic log.
+Input drift: six requests have age at least 45, versus two in the reference. This proves performance loss.
+Outcomes: labels have arrived for requests 101, 102, and 103. Confirmed degradation: 2/3 correct is below the prior 80/100, so retrain immediately.

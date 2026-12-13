@@ -1,0 +1,11 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 10: Artifact signatures
+Resource: Artifact compatibility reading checklist
+Purpose: Keep the artifact checks distinct when applying the example to another packaged model.
+
+□ Inspect the saved signature, not only the in-memory model: MLflow exposes artifact metadata through get_model_info. ([mlflow.org](https://www.mlflow.org/docs/latest/api_reference/python_api/mlflow.models.html?utm_source=openai))
+□ Use a valid input example and predictions to infer a signature; saving a scikit-learn model can store that signature with the artifact. ([mlflow.org](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.sklearn.html?utm_source=openai))
+□ Check a required named feature by removing its column and predicting through the loaded MLflow model; the saved signature is enforced through the pyfunc prediction interface. ([mlflow.org](https://mlflow.org/docs/latest/model/signatures/?utm_source=openai))
+□ Inspect requirements.txt and python_env.yaml alongside MLmodel; they record model dependencies and Python environment information. ([mlflow.org](https://mlflow.org/docs/latest/ml/model/dependencies?utm_source=openai))
+□ Compare recorded requirements with the environment used for the test. For a stronger check that restores an environment for prediction, MLflow provides models.predict with an environment manager. ([mlflow.org](https://mlflow.org/docs/latest/ml/model?utm_source=openai))
+
+Verified course plan date: 2026-11-04

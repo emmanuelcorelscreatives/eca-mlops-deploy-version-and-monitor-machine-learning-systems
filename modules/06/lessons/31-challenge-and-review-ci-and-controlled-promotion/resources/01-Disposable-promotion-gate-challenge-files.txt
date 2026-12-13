@@ -1,0 +1,148 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 31: Challenge and review: CI and controlled promotion
+Resource: Disposable promotion-gate challenge files
+Purpose: Provide a repeatable quality-failure fixture, compatibility-failure fixture, gate, and staging-record workflow for a disposable GitHub repository.
+
+Create these files in a disposable GitHub repository whose default branch is main. The workflow writes a staging pointer in the repository; it does not deploy a service. Commit the initial files before manually running the workflow. Use a repository where its workflow can push to main; a protected branch that rejects the bot’s push will prevent a successful promotion, although the two rejection tests remain observable.
+
+FILE gate_policy.json
+{
+  "min_accuracy": 0.80,
+  "min_slice_accuracy": 0.75,
+  "required_features": ["age", "balance"]
+}
+
+FILE candidate.json — initial quality-failure fixture
+{
+  "id": "candidate-31",
+  "accuracy": 0.82,
+  "slice_accuracy": 0.70,
+  "features": ["age", "balance"]
+}
+
+FILE staging/current.json
+{
+  "candidate_id": "baseline-30"
+}
+
+FILE .gitignore
+evidence/
+
+FILE scripts/check_gate.py
+import json
+import math
+import os
+from pathlib import Path
+
+candidate = json.loads(Path("candidate.json").read_text(encoding="utf-8"))
+policy = json.loads(Path("gate_policy.json").read_text(encoding="utf-8"))
+failures = []
+for metric, minimum_key in (
+    ("accuracy", "min_accuracy"),
+    ("slice_accuracy", "min_slice_accuracy"),
+):
+    value = candidate.get(metric)
+    minimum = policy[minimum_key]
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or value < minimum
+    ):
+        failures.append(f"{metric}: expected >= {minimum}; got {value!r}")
+if candidate.get("features") != policy["required_features"]:
+    failures.append(
+        "features: expected "
+        + repr(policy["required_features"])
+        + "; got "
+        + repr(candidate.get("features"))
+    )
+report = {
+    "candidate": candidate,
+    "policy": policy,
+    "run_sha": os.environ.get("GITHUB_SHA", "local"),
+    "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
+    "decision": "rejected" if failures else "passed",
+    "failures": failures,
+}
+Path("evidence").mkdir(exist_ok=True)
+Path("evidence/gate-report.json").write_text(
+    json.dumps(report, indent=2) + "\n", encoding="utf-8"
+)
+print(json.dumps(report, indent=2))
+raise SystemExit(1 if failures else 0)
+
+FILE scripts/stage.py
+import json
+import os
+from pathlib import Path
+
+candidate = json.loads(Path("candidate.json").read_text(encoding="utf-8"))
+record = {
+    "candidate_id": candidate["id"],
+    "source_sha": os.environ["GITHUB_SHA"],
+    "run_id": os.environ["GITHUB_RUN_ID"],
+}
+Path("staging/current.json").write_text(
+    json.dumps(record, indent=2) + "\n", encoding="utf-8"
+)
+
+FILE .github/workflows/promotion-challenge.yml
+name: Promotion gate challenge
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: staging-record
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check candidate
+        run: python scripts/check_gate.py
+      - name: Keep gate evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-evidence
+          path: evidence/gate-report.json
+          if-no-files-found: error
+  stage:
+    needs: gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Update staging record
+        run: python scripts/stage.py
+      - name: Commit staging record
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add staging/current.json
+          git commit -m 'Update staging record'
+          git push origin HEAD:main
+
+Run the first fixture locally with python scripts/check_gate.py. Commit the files, then manually dispatch Promotion gate challenge from GitHub Actions on main. Preserve the run’s gate-evidence artifact and inspect staging/current.json on main.
+
+For the second fixture, change only candidate.json to the following, then repeat the local check, commit, dispatch, and comparisons:
+{
+  "id": "candidate-31",
+  "accuracy": 0.82,
+  "slice_accuracy": 0.78,
+  "features": ["balance", "age"]
+}
+
+The workflow checks out the dispatched commit in each job. Its push to main will fail rather than overwrite an intervening commit. The stage job must remain dependent on a successful gate; never add always() to that job for this exercise.
+
+Verified course plan date: 2026-11-04

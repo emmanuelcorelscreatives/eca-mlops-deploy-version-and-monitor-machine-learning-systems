@@ -1,0 +1,63 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 17: Retention
+Resource: Retention-plan worksheet
+Purpose: A reusable record for deciding what remains shareable, what needs protected storage, and when an artifact can be retired.
+
+RETENTION-PLAN WORKSHEET
+
+Service or model: ____________________
+Plan owner: ____________________
+Review date: ____________________
+Approved data-retention schedule or policy reference: ____________________
+
+1. MATERIAL INVENTORY
+For each category, complete: location or stable reference | who can access it | reason to retain it | review trigger | owner.
+
+Version metadata: ____________________
+Training snapshot: ____________________
+Row-level evaluation examples: ____________________
+Request or prediction logs containing inputs: ____________________
+Packaged model and compatible configuration: ____________________
+Evaluation and decision record: ____________________
+
+Put only the identifiers and integrity values needed for traceability in a shareable version record. Check whether an identifier itself reveals sensitive information or grants access. Minimize copies of protected data. ([csrc.nist.gov](https://csrc.nist.gov/glossary/term/minimization?utm_source=openai))
+
+2. PROTECTION DECISIONS
+Restricted location for sensitive material: ____________________
+Authorized roles: ____________________
+Protection at rest and in transit: ____________________
+Access-recording method, if available: ____________________
+Repository exclusions and pre-share review: ____________________
+Responsible owner for exceptions: ____________________
+
+An ignore rule helps with future commits; it does not erase sensitive material already committed to repository history. ([docs.github.com](https://docs.github.com/en/get-started/git-basics/ignoring-files?apiVersion=2022-11-28&platform=linux&utm_source=openai))
+
+3. ARTIFACT RETIREMENT
+Artifact and exact version: ____________________
+Current reason to retain it: ____________________
+Scheduled review trigger: ____________________
+Serving requests? ______
+Designated recovery version? ______
+Open comparison depends on it? ______
+Required record or hold depends on it? ______
+Replacement recovery reference, if applicable: ____________________
+Owner's decision and rationale: ____________________
+Decision date: ____________________
+
+Check exact version references as well as any mutable registry alias before approving removal. Deleting a registry version is a separate action from checking other stored copies. ([mlflow.org](https://mlflow.org/docs/latest/ml/model-registry/workflow/?utm_source=openai))
+
+4. REMOVAL OR EXCEPTION RECORD
+Systems to check: registry ______ artifact storage ______ caches ______ backups ______ retained object versions ______
+Approved removal method or procedure reference: ____________________
+Action reference and completion date, if removal occurs: ____________________
+Owner and verification record: ____________________
+If retained as an exception: specific dependency ____________________; protected location ____________________; reason ____________________; owner ____________________; next review date ____________________
+
+A removal from the current view of versioned object storage may leave a noncurrent version. Record which versions and systems were actually checked. ([docs.aws.amazon.com](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html?utm_source=openai))
+
+5. FINAL REVIEW
+[ ] No raw rows, secrets, or access-granting links copied into the shareable plan.
+[ ] Each retained item has a location, access rule, reason, trigger, and owner.
+[ ] Recovery and required-record dependencies were checked before retirement approval.
+[ ] Disposal or an exception has an owner and a reviewable record. ([csrc.nist.gov](https://csrc.nist.gov/CSRC/media/Projects/risk-management/800-53%20Downloads/800-53r5/SP_800-53_v5_1-derived-OSCAL.pdf?utm_source=openai))
+
+Verified course plan date: 2026-11-04

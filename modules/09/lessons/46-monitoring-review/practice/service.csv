@@ -1,0 +1,3 @@
+window,artifact,requests,server_errors,p95_ms,cpu_peak_pct
+before,model-v1,1000,5,180,61
+after,model-v2,1200,36,260,64

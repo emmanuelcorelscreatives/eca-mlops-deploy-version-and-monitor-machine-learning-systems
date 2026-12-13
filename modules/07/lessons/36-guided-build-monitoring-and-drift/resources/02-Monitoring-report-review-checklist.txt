@@ -1,0 +1,20 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 36: Guided build: Monitoring and drift
+Resource: Monitoring report review checklist
+Purpose: Quick check that a completed report preserves the evidence and keeps its conclusions within the observed populations.
+
+Run in the folder containing monitor.py:
+- Linux or macOS: python3 monitor.py normal; python3 monitor.py shifted
+- Windows, when using the Python launcher: py -3 monitor.py normal; py -3 monitor.py shifted
+
+Inspect normal_report.txt and shifted_report.txt alongside reference.csv, normal.csv, and shifted.csv.
+
+Before sharing a report, check:
+[ ] Model identifier, route, observed window, reference window, as-of time, and input filenames are present.
+[ ] Service counts use all recorded requests; HTTP 4xx and HTTP 5xx are not combined into a claim of server failure.
+[ ] Required-feature missingness uses all requests, including rejected ones.
+[ ] The distribution comparison names its reference and uses accepted requests with the feature present.
+[ ] Outcome correctness names its labeled-request denominator and is shown beside label coverage.
+[ ] Each review signal has an owner and an initial investigation step.
+[ ] Small sample size, sampled resource observations, rejected-request exclusions, and unavailable labels remain visible as limits.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,10 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 46: Monitoring review
+Resource: inputs.csv
+Purpose: Fictional captured-input counts for completeness and channel-mix comparisons.
+
+window,captured_inputs,missing_income,partner_channel
+before,1000,10,200
+after,1200,96,480
+
+
+Verified course plan date: 2026-11-04

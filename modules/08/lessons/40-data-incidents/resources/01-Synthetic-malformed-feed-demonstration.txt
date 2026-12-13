@@ -1,0 +1,114 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 40: Data incidents
+Resource: Synthetic malformed-feed demonstration
+Purpose: Create a private synthetic batch, check every record before forwarding, and retain a bounded diagnostic report.
+
+Run in an Ubuntu or macOS terminal with Python 3. On Windows, save the Python program as triage_feed.py in a private folder and invoke it with py -3.
+
+umask 077
+mkdir incident-demo
+cd incident-demo
+cat > incoming.jsonl <<'EOF'
+{"age":42,"monthly_spend":80}
+{"age":"forty-two","monthly_spend":80}
+{"age":42,"monthly_spend":
+EOF
+cat > triage_feed.py <<'PY'
+import hashlib
+import json
+import math
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def reject_constant(value):
+    raise ValueError('nonstandard_number')
+
+
+def unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate_field')
+        result[key] = value
+    return result
+
+
+def check(raw):
+    try:
+        row = json.loads(
+            raw.decode('utf-8'),
+            parse_constant=reject_constant,
+            object_pairs_hook=unique_pairs,
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return 'invalid_json_or_encoding'
+    if not isinstance(row, dict):
+        return 'not_object'
+    if set(row) != {'age', 'monthly_spend'}:
+        return 'fields_mismatch'
+    if type(row['age']) is not int or not 0 <= row['age'] <= 120:
+        return 'age_type' if type(row['age']) is not int else 'age_range'
+    spend = row['monthly_spend']
+    if type(spend) not in (int, float):
+        return 'spend_type'
+    try:
+        if not math.isfinite(spend) or spend < 0:
+            return 'spend_range'
+    except OverflowError:
+        return 'spend_range'
+    return None
+
+
+if len(sys.argv) != 4:
+    print('Usage: python3 triage_feed.py INPUT REPORT TRUSTED_BATCH_ID', file=sys.stderr)
+    sys.exit(1)
+
+source = Path(sys.argv[1])
+report_path = Path(sys.argv[2])
+source_id = sys.argv[3]
+digest = hashlib.sha256()
+total = 0
+invalid_count = 0
+first_errors = []
+
+try:
+    with source.open('rb') as stream:
+        for total, raw in enumerate(stream, start=1):
+            digest.update(raw)
+            error = check(raw)
+            if error is not None:
+                invalid_count += 1
+                if len(first_errors) < 10:
+                    first_errors.append({'line': total, 'code': error})
+
+    status = 'blocked' if invalid_count or total == 0 else 'accepted'
+    report = {
+        'status': status,
+        'observed_at_utc': datetime.now(timezone.utc).isoformat(),
+        'source_id': source_id,
+        'sha256': digest.hexdigest(),
+        'total_lines': total,
+        'invalid_lines': invalid_count,
+        'first_errors': first_errors,
+    }
+    with report_path.open('x', encoding='utf-8') as output:
+        json.dump(report, output, indent=2)
+        output.write('\n')
+except OSError:
+    print('BLOCKED: source or report unavailable', file=sys.stderr)
+    sys.exit(1)
+
+print(f'{status.upper()} records={total} invalid={invalid_count}')
+sys.exit(0 if status == 'accepted' else 2)
+PY
+python3 triage_feed.py incoming.jsonl incident.json demo-batch-001
+status=$?
+printf 'exit=%s\n' "$status"
+if [ "$status" -ne 0 ]; then printf 'HOLD: do not forward this batch\n'; fi
+python3 -m json.tool incident.json
+ls -l incoming.jsonl incident.json
+
+This exercise does not forward an accepted batch. The report is created exclusively: choose a new report name for a new observation rather than overwriting an earlier one. Use only invented data in this demonstration; retain real incident input under approved access controls.
+
+Verified course plan date: 2026-11-04

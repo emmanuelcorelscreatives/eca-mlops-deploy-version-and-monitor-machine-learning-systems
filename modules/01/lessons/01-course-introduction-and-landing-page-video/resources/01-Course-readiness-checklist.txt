@@ -1,0 +1,15 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 1: Course Introduction and Landing-Page Video
+Resource: Course readiness checklist
+Purpose: Help you identify prerequisite skills and preparation to complete before the practical stages.
+
+Check what you can already do; refresh anything you cannot yet do.
+[ ] Read and change a small Python project and run its tests. Python’s tutorial is aimed at people who already know basic programming. ([docs.python.org](https://docs.python.org/3/tutorial/index.html?gdm=GetApp&utm_source=openai))
+[ ] Explain what a model-evaluation metric measures and which examples were used to calculate it.
+[ ] Recognize an API request and response. FastAPI’s first-steps documentation provides one concrete example of an endpoint returning a response. ([fastapi.tiangolo.com](https://fastapi.tiangolo.com/tutorial/first-steps/?utm_source=openai))
+[ ] Use Git to identify a recorded code change. Git records changes to files over time. ([git-scm.com](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control?utm_source=openai))
+[ ] Follow an existing container workflow. Docker describes a container as an isolated process with the files it needs to run. ([docs.docker.com](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/?utm_source=openai))
+[ ] When the supplied project is available, compare its documented tool versions with your environment; check your access, permissions, and licensing before running it.
+[ ] Set aside time beyond the videos for the guided builds, challenges, and your own project records.
+[ ] If you substitute a simulated exercise for a real system, label the resulting work as simulated.
+
+Verified course plan date: 2026-11-04

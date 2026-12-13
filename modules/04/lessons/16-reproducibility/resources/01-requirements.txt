@@ -1,0 +1,11 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 16: Reproducibility
+Resource: requirements.txt
+Purpose: Pinned packages for the Python 3.11 demonstration environment.
+
+scikit-learn==1.7.2
+numpy==2.2.6
+scipy==1.15.3
+joblib==1.5.2
+threadpoolctl==3.6.0
+
+Verified course plan date: 2026-11-04

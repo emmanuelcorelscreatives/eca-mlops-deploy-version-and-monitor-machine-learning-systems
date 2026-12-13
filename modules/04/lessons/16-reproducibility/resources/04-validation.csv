@@ -1,0 +1,11 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 16: Reproducibility
+Resource: validation.csv
+Purpose: Fixed ordered rows used to compare saved model behavior.
+
+sensor_a,sensor_b,label
+0.18,0.25,0
+0.32,0.38,0
+0.68,0.72,1
+0.82,0.78,1
+
+Verified course plan date: 2026-11-04

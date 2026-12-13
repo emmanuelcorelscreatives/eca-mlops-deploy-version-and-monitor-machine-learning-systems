@@ -1,0 +1,7 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 30: Guided build: CI and controlled promotion
+Resource: Run review
+Purpose: A compact way to inspect the actual outcome without substituting an approval for a successful staging job.
+
+For the same GitHub Actions run, record: run identifier and commit; checks job result; test result; candidate and baseline versions; metric and slice comparisons in gate.json; candidate model hash in manifest.json and gate.json; candidate-checked artifact file list; staging environment reviewer and reason; staging job result; model hash and run identifier in decision.json; staging-package artifact file list. Mark promotion complete only if checks passed, the required review was recorded, staging succeeded, and the staged model hash matches the checked candidate.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,33 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 42: Guided build: Rollback and incident response
+Resource: Run sequence
+Purpose: Commands to execute after setup, in order. The candidate verifier is expected to exit with status 1 when its prediction check fails; inspect its saved record before continuing.
+
+cd rollback-lab
+docker build --build-arg MODEL_FILE=models/good.json -t rollback-lab:good .
+docker build --build-arg MODEL_FILE=models/bad.json -t rollback-lab:bad .
+cp good.env .env
+cp good.json deploy.json
+docker compose config --images
+docker compose up -d --force-recreate --no-deps --pull never api
+python3 verify.py baseline evidence/baseline-check.json
+python3 snapshot.py baseline
+cp bad.env .env
+cp bad.json deploy.json
+docker compose config --images
+docker compose up -d --force-recreate --no-deps --pull never api
+docker compose ps --format json
+curl -i http://127.0.0.1:8000/health
+python3 verify.py candidate evidence/candidate-check.json
+python3 snapshot.py candidate
+cp good.env .env
+cp good.json deploy.json
+docker compose config --images
+docker compose up -d --force-recreate --no-deps --pull never api
+python3 verify.py recovered evidence/recovered-check.json
+python3 snapshot.py recovered
+python3 compare.py
+find evidence -maxdepth 1 -type f -print
+
+Stop the lab when finished: docker compose down. Keep evidence/ if you want to retain the exercise record.
+
+Verified course plan date: 2026-11-04

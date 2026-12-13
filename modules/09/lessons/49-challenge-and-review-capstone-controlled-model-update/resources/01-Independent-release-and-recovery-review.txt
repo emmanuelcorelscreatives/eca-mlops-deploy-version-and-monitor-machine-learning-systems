@@ -1,0 +1,29 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 49: Challenge and review: Capstone controlled model update
+Resource: Independent release and recovery review
+Purpose: Guide a second person through the final submission without relying on its author’s explanation.
+
+Work from an isolated copy. Record the submitted commit, local changes, review environment, reviewer, and review time before editing anything.
+
+RELEASE TRACE
+[ ] Find the decision and identify candidate, baseline, decision, approver, time, and rationale.
+[ ] Open each referenced gate and evaluation record. Compare candidate, baseline, run identity, metric and slice definitions, and recorded outcome.
+[ ] Follow the run to its training-data reference, code identity, package requirements, and artifact identity.
+[ ] Compare the approved artifact identity with the deployed artifact identity. Record exact identifiers, not just version labels.
+[ ] Confirm that any outcome claim states the coverage and limits of available labels.
+[ ] Record missing, conflicting, or inaccessible references as unresolved; do not infer a pass.
+
+RECOVERY REPLAY
+[ ] Confirm authorization and use an isolated review or staging environment.
+[ ] Locate the known-good artifact, compatible configuration, recovery procedure, owner, and required access path. Do not include credentials in the pack.
+[ ] Inspect the resolved deployment configuration before acting. Compare its artifact identity and compatibility settings with the recovery record.
+[ ] Execute the documented recovery procedure and record the environment, time, action, and intended artifact identity.
+[ ] Record observed service state and relevant startup evidence.
+[ ] Run and record the documented health, valid-prediction, invalid-input, and serving-version checks. Compare each observation with the service contract.
+[ ] If a check fails, record the failure, correction, and repeated checks. Leave acceptance open if required checks remain unsuccessful.
+
+HANDOVER
+[ ] Preserve the submitted state, discrepancy notes, correction evidence, and correction commit if one was made.
+[ ] Separate observations from conclusions. Name the owner of each unresolved condition.
+[ ] Confirm that another authorized operator can locate the artifacts, configuration, requests, procedures, and evidence without asking the author.
+
+Verified course plan date: 2026-11-04

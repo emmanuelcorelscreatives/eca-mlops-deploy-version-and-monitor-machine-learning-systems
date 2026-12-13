@@ -1,0 +1,43 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 7: Challenge and review: Operational model contract
+Resource: review_notes.txt
+Purpose: Preserve exact requests, expected behavior, actual observations, corrections, and unresolved gaps.
+
+Operational contract review
+
+Contract reviewed: ____________________
+Baseline record reviewed: ____________________
+Workflow or command run: ____________________
+
+Valid baseline comparison
+Exact input: ____________________
+Recorded response: ____________________
+Observed response: ____________________
+Do they agree, including field names and values? ____________________
+
+Changed request 1
+Exact input: ____________________
+Expected behavior under corrected contract: ____________________
+Observed response or exception, copied from the run: ____________________
+Agreement or mismatch: ____________________
+
+Changed request 2
+Exact input: ____________________
+Expected behavior under corrected contract: ____________________
+Observed response or exception, copied from the run: ____________________
+Agreement or mismatch: ____________________
+
+Changed request 3, if used
+Exact input: ____________________
+Expected behavior under corrected contract: ____________________
+Observed response or exception, copied from the run: ____________________
+Agreement or mismatch: ____________________
+
+Intended consumer and decision stated in contract: ____________________
+Use outside the model's intended purpose: ____________________
+Ambiguous original wording: ____________________
+Corrected wording or location of correction: ____________________
+Reason for correction: ____________________
+Any behavior mismatch still open: ____________________
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,33 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 31: Challenge and review: CI and controlled promotion
+Resource: Rejection evidence worksheet
+Purpose: Keep each failing candidate and its corresponding pipeline and staging observations together.
+
+Repository and default branch: __________
+Staging record or authoritative staging reference: __________
+Starting staged candidate or artifact: __________
+
+Attempt 1 — quality failure
+Candidate file revision or artifact identity: __________
+Commit identifier: __________    Workflow run identifier: __________
+Threshold and submitted metric value: __________
+Gate report decision and precise reason: __________
+Gate job result: __________    Stage job result: __________
+Staging reference after this run: __________
+Staging-record commit from this run? __________
+Gate-report artifact or retained evidence location: __________
+Why this combination demonstrates rejection: __________
+
+Attempt 2 — compatibility failure
+Candidate file revision or artifact identity: __________
+Commit identifier: __________    Workflow run identifier: __________
+Required input and submitted input: __________
+Gate report decision and precise reason: __________
+Gate job result: __________    Stage job result: __________
+Staging reference after this run: __________
+Staging-record commit from this run? __________
+Gate-report artifact or retained evidence location: __________
+Why this combination demonstrates rejection: __________
+
+If promotion ran unexpectedly, identify the bypass, record the correction commit, and repeat both attempts. Record the new run identifiers and observations; do not substitute an edited workflow file for a rerun.
+
+Verified course plan date: 2026-11-04

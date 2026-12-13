@@ -1,0 +1,31 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 13: Challenge and review: Experiment and artifact tracking
+Resource: review_notes.txt
+Purpose: Example correction rationale and a reusable evidence checklist for the student's candidate.
+
+Example candidate: risk-demo, version 3
+Linked run: run-42
+Artifact source: runs:/run-42/model
+Original record: candidate_review_before.json
+Corrected record: candidate_review.json
+Before-check output: review_before.txt
+After-check output: review_after.txt
+
+Training dataset: candidate said digest-a; the linked run's training input said digest-b. Corrected the candidate description to digest-b. Did not change the run input.
+Code: candidate code_commit was empty; the example run record contained a4d8c2f. Added that reference to the candidate description. For a real candidate, also verify the commit against the relevant repository and execution evidence.
+Evaluation: candidate validation_f1 said 0.82; the linked run metric and its validation evaluation record said 0.79. Corrected the candidate's copied value to 0.79. Did not change the run metric.
+Disposition: consistent with the example's recorded run after correction; this is not deployment approval or proof of reproduction.
+
+Your candidate:
+Registered-model name and version:
+Version source and linked run ID:
+Artifact and package reference checked:
+Training input name, context, digest, and source:
+Code reference and how you checked it:
+Evaluation metric, split, value, and linked run:
+Original disagreements or missing evidence:
+Correction made, or reason the candidate remains blocked:
+Original record and check output locations:
+Corrected record and recheck output locations:
+
+
+Verified course plan date: 2026-11-04

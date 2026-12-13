@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+# Practice results belong in isolated copies, not the student source tree.
+*.joblib

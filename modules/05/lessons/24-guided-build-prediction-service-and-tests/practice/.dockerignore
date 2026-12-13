@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+environment-record.txt
+release-record.txt
+.git/
+
+Only load joblib artifacts you trust: loading one can execute code. When adapting this example, use the dependency versions recorded for your own artifact and keep its inputs and contract consistent.

@@ -1,0 +1,17 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 32: Service indicators
+Resource: Prometheus scrape configuration
+Purpose: Collect the locally published service measurements every fifteen seconds.
+
+Save as prometheus.yml beside the Prometheus executable, or provide its full path to the executable:
+
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prediction
+    static_configs:
+      - targets: ["127.0.0.1:8000"]
+
+Download and extract a Prometheus binary for your operating system from prometheus.io/download. Run ./prometheus --config.file=prometheus.yml on macOS or Linux; on Windows, run prometheus.exe --config.file=prometheus.yml from the extracted directory. Open http://127.0.0.1:9090/targets and check the actual target state.
+
+Verified course plan date: 2026-11-04

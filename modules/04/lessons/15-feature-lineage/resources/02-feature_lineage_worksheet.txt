@@ -1,0 +1,37 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 15: Feature lineage
+Resource: feature_lineage_worksheet.txt
+Purpose: Record the source-to-estimator mapping and the references needed to distinguish transformation code from fitted state.
+
+Feature lineage worksheet
+
+Training source snapshot reference: ____________________
+Transformation code file: lineage_demo.py
+Transformation code SHA-256 from your run: ____________________
+Fitted artifact reference for the supplied model: ____________________
+Serving source: serving_request.json in the example; replace with the supplied service's request field mapping.
+
+Source field: applicant_age
+Training source: training_rows.csv / applicant_age
+Serving source: serving_request.json / applicant_age
+Serving conversion: null becomes a missing numeric value before preprocessing.
+Transformation: num branch; SimpleImputer with the median learned from training.
+Estimator feature: num__applicant_age
+Fitted value to inspect: numeric median for applicant_age.
+
+Source field: monthly_income
+Training source: training_rows.csv / monthly_income
+Serving source: serving_request.json / monthly_income
+Transformation: num branch; SimpleImputer with the median learned from training if a value is missing.
+Estimator feature: num__monthly_income
+Fitted value to inspect: numeric median for monthly_income.
+
+Source field: employment_type
+Training source: training_rows.csv / employment_type
+Serving source: serving_request.json / employment_type
+Transformation: cat branch; most-frequent imputation, then OneHotEncoder using categories learned from training.
+Estimator features: cat__employment_type_contract; cat__employment_type_salaried
+Fitted values to inspect: categorical imputation value and ordered encoder categories.
+
+For each field in the supplied model, replace the example source and feature names with the actual fitted output names. Note any source conversion, dropped field, combined field, or one-to-many output. Confirm which fitted artifact the serving path uses rather than relying on matching code alone.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,7 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 26: Pipeline checks
+Resource: Platform behavior reference
+Purpose: Document the platform behaviors used by the example workflow.
+
+GitHub Actions can start a workflow manually when it has a workflow_dispatch trigger. ([docs.github.com](https://docs.github.com/en/actions/how-tos/manage-workflow-runs?utm_source=openai)) The !cancelled() condition can allow a later step to run after an earlier failure without erasing that failure. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions?ref=blog.mergify.com&utm_source=openai)) Pytest’s --junitxml option creates a test report file. ([docs.pytest.org](https://docs.pytest.org/en/stable/_modules/_pytest/junitxml.html?utm_source=openai)) The upload-artifact action supports if-no-files-found: error. ([github.com](https://github.com/actions/upload-artifact/blob/main/README.md?utm_source=openai)) GitHub makes uploaded workflow artifacts available from the run summary for download. ([docs.github.com](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts?utm_source=openai))
+
+Verified course plan date: 2026-11-04

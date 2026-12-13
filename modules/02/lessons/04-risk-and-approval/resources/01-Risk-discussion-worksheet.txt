@@ -1,0 +1,29 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 4: Risk and approval
+Resource: Risk discussion worksheet
+Purpose: Help the student separate technical evidence, use-case risk, and deployment authority for their own service.
+
+Intended consumer and decision:
+Permitted use:
+Use outside this boundary:
+
+Technical evidence to request:
+- Input and output behavior against the service contract:
+- Evaluation for intended requests and consequential errors:
+- Response time against the stated expectation:
+- Model and service to which the evidence applies:
+
+For each material risk:
+- Possible failure and who could be affected:
+- Consequence in the proposed workflow:
+- Proposed response and what would show it works:
+- Risk that would remain:
+
+People to consult:
+- Model team for evidence and limitations:
+- Service owner for workflow and fallback:
+- Relevant privacy or security owner for data handling:
+- Person or role authorized to decide under organizational policy:
+
+Keep technical findings distinct from the authorization decision. An unanswered question stays open; a proposed safeguard is not an implemented one.
+
+Verified course plan date: 2026-11-04

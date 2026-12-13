@@ -1,0 +1,44 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 49: Challenge and review: Capstone controlled model update
+Resource: Reviewer record and discrepancy template
+Purpose: Preserve the original finding, its disposition, and the evidence for a repeatable recovery.
+
+REVIEWER RECORD
+Submitted commit:
+Local changes at receipt:
+Reviewer and review time:
+Isolated environment and authorization:
+Decision file; candidate; baseline; approver; rationale:
+Decision-to-gate reference and identity comparison:
+Gate-to-run reference and identity comparison:
+Run-to-data and code references:
+Run-to-artifact identity and package requirements:
+Approval-to-deployment artifact comparison:
+Outcome evidence and label-coverage limits:
+
+DISCREPANCY
+Identifier:
+Original reference and submitted commit:
+Observed condition:
+Why it affects the release trace or recovery:
+Records compared and exact matching or conflicting identifiers:
+Disposition: corrected / unresolved / approval required
+Correction made, reason, reviewer, time, and correction commit:
+Original submitted state retained at:
+Owner and next action if unresolved:
+
+RECOVERY REPLAY
+Known-good artifact identity and configuration identity:
+Recovery procedure and authorized operator:
+Review environment and time:
+Resolved artifact and compatibility settings before action:
+Action taken:
+Observed container or service state:
+Health request, status, and expected behavior:
+Valid request, status, response-field checks, and expected behavior:
+Invalid request, status, and expected behavior:
+Serving-version evidence:
+Failure, investigation, correction, and repeated checks:
+Acceptance conclusion, supporting observations, and open conditions:
+Evidence locations, with sensitive payloads and credentials excluded:
+
+Verified course plan date: 2026-11-04

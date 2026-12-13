@@ -1,0 +1,31 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 5: Environment setup
+Resource: Environment setup command card
+Purpose: Run and verify the baseline with the supplied files, then retain the generated environment record.
+
+Run from the folder containing requirements.txt, baseline.py, and record_environment.py.
+
+macOS or Linux:
+python3.11 --version
+python3.11 -m venv .venv
+.venv/bin/python -c "import sys; print(sys.executable)"
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m pip freeze --all
+.venv/bin/python baseline.py
+.venv/bin/python record_environment.py
+cat environment-record.json
+
+Windows PowerShell, from that same folder:
+py -3.11 --version
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -c "import sys; print(sys.executable)"
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip check
+.venv\Scripts\python.exe -m pip freeze --all
+.venv\Scripts\python.exe baseline.py
+.venv\Scripts\python.exe record_environment.py
+Get-Content environment-record.json
+
+Retain requirements.txt and the generated environment-record.json. Do not replace the generated record with an example.
+
+Verified course plan date: 2026-11-04

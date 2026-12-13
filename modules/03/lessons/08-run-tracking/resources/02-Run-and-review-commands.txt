@@ -1,0 +1,16 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 8: Run tracking
+Resource: Run and review commands
+Purpose: Commands for the local demonstration and the single-setting comparison.
+
+Use the prepared Python environment. Keep the server running in its own terminal.
+
+python -c "import mlflow, sklearn; print(mlflow.__version__, sklearn.__version__)"
+mlflow server --backend-store-uri sqlite:///runs.db --port 5000
+
+From the same working directory, use a second terminal:
+
+python track_run.py
+
+Open http://127.0.0.1:5000 and inspect the run in run-tracking-demo. For a comparison, change C=1.0 to C=0.5 in track_run.py, save the file, and run python track_run.py again. Use the values produced by your executions.
+
+Verified course plan date: 2026-11-04

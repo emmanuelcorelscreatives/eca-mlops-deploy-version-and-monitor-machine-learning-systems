@@ -1,0 +1,117 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 25: Challenge and review: Prediction service and tests
+Resource: Failure-mode review case
+Purpose: A concrete FastAPI review example and runnable tests to adapt to the previously packaged service’s actual contract and artifact.
+
+This example assumes the existing project has a trusted, packaged joblib model at artifacts/model.joblib. The model must accept a pandas DataFrame with columns age_years and annual_income_usd. Keep the project's pinned dependencies and existing container command. Adapt the two example feature names and values to the contract already established for your service.
+
+app/main.py — reviewed example:
+
+from contextlib import asynccontextmanager
+import os
+
+import joblib
+import pandas as pd
+from fastapi import FastAPI
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+
+
+class PredictionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    age_years: StrictInt = Field(ge=0)
+    annual_income_usd: StrictFloat = Field(ge=0)
+
+
+def create_app(model_path: str | None = None) -> FastAPI:
+    if model_path is None:
+        model_path = os.environ.get("MODEL_PATH", "/app/artifacts/model.joblib")
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        try:
+            model = joblib.load(model_path)
+        except FileNotFoundError as exc:
+            raise RuntimeError(
+                f"model artifact unavailable: {model_path}"
+            ) from exc
+        app.state.model = model
+        try:
+            yield
+        finally:
+            del app.state.model
+
+    app = FastAPI(lifespan=lifespan)
+
+    @app.get("/health/ready")
+    def ready():
+        return {"ready": True}
+
+    @app.post("/predict")
+    def predict(body: PredictionInput):
+        features = pd.DataFrame([body.model_dump()])
+        prediction = app.state.model.predict(features)[0]
+        return {"prediction": int(prediction)}
+
+    return app
+
+
+app = create_app()
+
+The existing container must launch this app with application startup enabled; for example, an existing command using uvicorn app.main:app. Do not replace a real service contract with the example fields merely to make these tests pass.
+
+tests/test_failure_modes.py:
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+
+VALID = {"age_years": 42, "annual_income_usd": 50000.0}
+
+
+class StubModel:
+    def predict(self, features):
+        assert list(features.columns) == ["age_years", "annual_income_usd"]
+        return [1]
+
+
+@pytest.fixture
+def ready_client(monkeypatch):
+    monkeypatch.setattr("app.main.joblib.load", lambda path: StubModel())
+    with TestClient(create_app(model_path="artifacts/model.joblib")) as client:
+        yield client
+
+
+def test_valid_request_control(ready_client):
+    response = ready_client.post("/predict", json=VALID)
+    assert response.status_code == 200
+    assert response.json() == {"prediction": 1}
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"age_years": 42},
+        {"age_years": 42, "annual_income_usd": 50000.0, "new_score": 0.8},
+        {"age_years": "forty-two", "annual_income_usd": 50000.0},
+    ],
+    ids=["missing-feature", "unknown-feature", "wrong-type"],
+)
+def test_incompatible_features_do_not_predict(ready_client, payload):
+    response = ready_client.post("/predict", json=payload)
+    assert response.status_code == 422
+    assert "prediction" not in response.json()
+
+
+def test_missing_model_fails_startup(tmp_path):
+    missing = tmp_path / "absent.joblib"
+    assert not missing.exists()
+    with pytest.raises(RuntimeError, match="model artifact unavailable"):
+        with TestClient(create_app(model_path=str(missing))):
+            pass
+
+Run from the project root: python -m pytest -q tests/test_failure_modes.py
+
+The stand-in model isolates request validation. The missing-model test does not patch the loader. Neither test substitutes for checking that the original packaged artifact serves a valid request.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,32 @@
+MLOps: Deploy, Version and Monitor Machine-Learning Systems — Lesson 43: Challenge and review: Rollback and incident response
+Resource: Recovery review worksheet
+Purpose: Record an independent bad-rollout simulation and decide whether the rollback genuinely passed.
+
+Known-good artifact identity and integrity reference:
+Known-good configuration identity:
+Agreed valid input and expected prediction response:
+Expected health result:
+Expected compatibility result, including invalid-input behavior:
+
+Controlled fault introduced:
+Claimed restored artifact and configuration:
+Before-correction health request, status, and response:
+Before-correction compatibility requests, statuses, and responses:
+Before-correction known-good prediction request, status, and response:
+Location of saved failure evidence:
+
+Diagnosis connecting observations to the fault:
+Smallest correction and reason for choosing it:
+Artifact identity before and after correction:
+Configuration before and after correction:
+After-correction health request, status, and response:
+After-correction compatibility requests, statuses, and responses:
+After-correction known-good prediction request, status, and response:
+Location of saved correction and restored-check evidence:
+
+Decision: restored, or still failing?
+Reason supported by the recorded checks:
+Remaining issue and owner, if any:
+
+
+Verified course plan date: 2026-11-04
