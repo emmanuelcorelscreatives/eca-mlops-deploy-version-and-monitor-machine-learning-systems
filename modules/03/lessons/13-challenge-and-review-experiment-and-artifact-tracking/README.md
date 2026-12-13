@@ -6,6 +6,10 @@
 
 Detect and correct a candidate whose artifact provenance is incomplete or inconsistent.
 
+## Runnable file review
+
+The [practice guide](practice/README.md) supplies the exact candidate input beside the extracted checker, commands, expected blocked result and correction steps.
+
 ## Materials
 
 - [candidate_review.json](resources/01-candidate_review.json) — A deliberately inconsistent, self-contained candidate record for the review demonstration.
